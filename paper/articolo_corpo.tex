@@ -1,27 +1,27 @@
 	\begin{abstract}
 		Si studiano procedure non adattive su \(N=b^m\) posizioni, con
-		\(b,m\ge2\), costituite da \(m\) stadi di distribuzione ciclica in
-		\(b\) mazzetti e raccolta secondo permutazioni assegnate. La scrittura in
-		base \(b\), con cifre in \(D_b=\{0,\ldots,b-1\}\), e la rappresentazione
-		mediante matrici di permutazione descrivono lo stadio come rotazione dei
-		fattori tensoriali seguita da un'azione locale. Dopo un ciclo completo,
-		gli esiti costituiscono la classe digitalmente separabile, di cardinalità
-		\((b!)^m\), e ammettono una fattorizzazione di Kronecker unica in matrici
-		di permutazione, fissati l'ordine dei fattori e la loro dimensione
-		\(b\times b\).
+		\(b,m\ge2\). Ogni stadio di distribuzione ciclica in \(b\) mazzetti
+		e raccolta si rappresenta mediante una rotazione dei fattori tensoriali
+		seguita da un'azione locale. Dopo \(m\) stadi si ottengono esattamente
+		le \((b!)^m\) permutazioni digitalmente separabili, che agiscono
+		indipendentemente sulle cifre in base \(b\). Fissato l'ordine dei
+		fattori, la loro fattorizzazione di Kronecker in matrici di
+		permutazione \(b\times b\) è unica.
 
-		Le somme delle immagini sulle fibre digitali ricostruiscono i fattori locali
-		e forniscono un criterio di riconoscimento fra tutte le permutazioni delle
-		\(b^m\) posizioni: dati compatibili con un esito separabile ne determinano
-		l'unicità anche nell'intero \(\mathfrak{S}_{b^m}\). Per decidere la separabilità bastano
-        \(m(b-1)\) somme di fibra e nessuna sottofamiglia più piccola è sufficiente.
-        Si determinano le soglie di errore per la decisione e per la ricostruzione
-        di un esito separabile. Il rovesciamento globale e
-		un'estensione algebrica con controlli locali indipendenti conservano la
-		classe finale e introducono molteplicità uniformi, determinate
-		esplicitamente. Il caso \(27=3^3\) illustra la teoria; un'appendice
-		confronta il modello con le distribuzioni rettangolari e con la dinamica
-		informativa del gioco delle ventuno carte.
+		Le somme delle immagini sulle fibre digitali permettono di riconoscere
+		la separabilità fra tutte le permutazioni delle \(N\) posizioni e di
+		ricostruire i fattori locali di un esito separabile. In entrambi i
+		problemi, una sottofamiglia fissata delle \(mb\) singole somme è
+		sufficiente se e solo se comprende almeno \(b-1\) somme per livello.
+		Il minimo è quindi \(m(b-1)\). Con errori reali di valore assoluto
+		al più \(\delta\), le soglie ottimali sono \(\delta<1/2\) per il
+		riconoscimento e \(\delta<b^{m-1}/2\) per la ricostruzione quando
+		la separabilità è nota.
+
+		I rovesciamenti globali e un'estensione algebrica con controlli locali
+		indipendenti conservano la classe degli esiti e introducono molteplicità
+		uniformi. Il caso \(27=3^3\) illustra i risultati. Un'appendice esamina
+		le distribuzioni rettangolari e la dinamica informativa delle ventuno carte.
 	\end{abstract}
 
 	\section{Introduzione}
@@ -51,9 +51,12 @@
 	Nel caso binario, Diaconis, Graham e Kantor
 	\cite[Lemma~4]{diaconis-graham-kantor} descrivono esplicitamente, su
 	\(2^m\) carte, un gruppo generato dai perfect shuffles isomorfo a
-	\((C_2)^m\rtimes C_m\). Quel gruppo comprende anche la rotazione delle
-	coordinate: va distinto dalla sola classe separabile degli esiti finali
-	studiata qui, e le convenzioni operative vanno confrontate separatamente.
+	\((C_2)^m\rtimes C_m\). Per una base arbitraria, Medvedoff e Morrison
+	\cite[Teorema~2]{medvedoff} descrivono il gruppo generato dai mescolamenti
+	perfetti su \(b^m\) carte come prodotto semidiretto di \(\mathfrak{S}_b^m\)
+	per il gruppo ciclico \(C_m\) che permuta i fattori. Il ciclo completo
+	studiato qui realizza il solo sottogruppo di base \(\mathfrak{S}_b^m\).
+	Il \S\,9.2 confronta le convenzioni operative.
 
 	Il modello qui studiato isola una versione non adattiva del procedimento. Si
 	fissano interi
@@ -92,7 +95,7 @@
     delle posizioni di arrivo delle carte che avevano una certa cifra in comune
     nell'indirizzo iniziale. Si può ancora stabilire se il mazzo sia un esito
     del gioco? Il lettore interessato a questa domanda può passare dalla
-    caratterizzazione del §4 al §6. Contiamo i dati conservati, senza supporre
+    caratterizzazione del \S\,4 al \S\,6. Contiamo i dati conservati, senza supporre
     che il loro calcolo richieda meno lavoro della lettura del mazzo.
 
 	Il ciclo fisico viene dapprima descritto mediante una rotazione dei fattori
@@ -131,7 +134,7 @@
 	\section{Modello posizionale e procedura ordinaria}
 
 	Chiamiamo ordinario il modello fisico con una raccolta per stadio e
-    l'eventuale rovesciamento globale descritto nel §5.2. Iniziamo dal caso
+    l'eventuale rovesciamento globale descritto nel \S\,5.2. Iniziamo dal caso
     senza rovesciamenti.
 	Questa scelta serve a isolare la ricorrenza posizionale di base; la sezione
 	dedicata ai rovesciamenti mostrerà che il rovesciamento globale può essere aggiunto senza
@@ -188,7 +191,7 @@
 
 	Con tre mazzetti, la raccolta \(\rho=(0\,1\,2)\) assegna ai mazzetti
     \(0,1,2\) le sedi \(1,2,0\). Per eseguirla disponiamo
-    i mazzetti nell’ordine \(2,0,1\).
+    i mazzetti nell'ordine \(2,0,1\).
     L'ordine fisico si legge in \(\rho^{-1}\).
 
     \begin{proposition}[Ricorrenza posizionale]
@@ -574,7 +577,7 @@
 	\]
 	Il rovesciamento globale delle \(b^m\) posizioni è
 	\[
-	j_b(x)=b^m-1-x.
+	j_{b,m}(x)=b^m-1-x.
 	\]
 	Se
 	\[
@@ -582,7 +585,7 @@
 	\]
 	allora
 	\[
-	j_b(x)
+	j_{b,m}(x)
 	=
 	\bigl(
 	(b-1-a_{m-1})\cdots(b-1-a_0)
@@ -672,8 +675,10 @@
 	=
 	J_h\circ\MSC_m.
 	\]
-	Questa commutazione non permette di spostare \(J_h\) attraverso le raccolte
-	\(P_k\); consente però di seguire esattamente la composizione degli stadi.
+	Dalla commutazione di \(J_h\) con \(\MSC_m\) non segue in generale
+	quella con le raccolte \(P_k\). Per \(\varepsilon_h=1\), \(J_h\) commuta
+	con \(P_k\) se e solo se \(S_k R_b=R_b S_k\), condizione sempre
+	soddisfatta per \(b=2\).
 
 	\begin{proposition}[Molteplicità del modello ordinario con rovesciamento globale]
 		\label{prop:molteplicita-ordinaria}
@@ -1332,7 +1337,7 @@ la conclusione nel modello digitale.
 		permutazione di \(D_2\), e il test rifiuta \(\pi\) già a questo livello.
 	\end{example}
 
-	    \begin{example}[Cifre lecite e immagini ripetute]
+    \begin{example}[Cifre candidate lecite e mancata iniettività]
     Per \(b=3\) e \(m=2\), disponiamo le immagini di \(3q+r\) nella riga
     \(q\) e nella colonna \(r\). Consideriamo
     \[
@@ -1345,18 +1350,19 @@ la conclusione nel modello digitale.
     \]
     Con \(C_0=9\) e \(C_1=3\), dalle colonne si ricava \((1,1,1)\)
     e dalle righe \((0,1,2)\). Tutti i candidati sono cifre di \(D_3\).
-    Il primo livello fallisce il controllo di iniettività.
+    Al livello \(0\) i tre valori candidati coincidono e quindi
+    non definiscono una permutazione locale.
     \end{example}
 
     \subsection{Quante somme occorre conservare?}
 
-    Consideriamo le \(mb\) somme come osservazioni singole. Per riconoscere
-    una permutazione basta rispondere alla domanda se essa sia separabile.
-    Per ricostruirla si deve anche determinarne il codice.
+    Nel problema di riconoscimento si deve stabilire se la permutazione
+    sia digitalmente separabile. Nel problema di ricostruzione, sapendo
+    che lo è, se ne deve determinare il codice locale.
 
     \begin{proposition}[Sottofamiglie minime]\label{prop:min}
-    Una sottofamiglia delle somme di fibra permette di decidere la
-    separabilità di ogni permutazione se e solo se contiene almeno
+    Una sottofamiglia fissata delle \(mb\) singole somme di fibra permette
+    di decidere la separabilità di ogni permutazione se e solo se contiene almeno
     \(b-1\) somme per ciascun livello. La stessa condizione è necessaria
     e sufficiente per ricostruire ogni permutazione già nota come separabile.
     Il minimo in entrambi i problemi è \(m(b-1)\).
@@ -1382,27 +1388,31 @@ la conclusione nel modello digitale.
 
     \subsection{Due soglie per gli errori di osservazione}
 
-    Fissiamo una sottofamiglia \(I\) che soddisfi la Proposizione~\ref{prop:min}.
-    Indichiamo con \(s_I(\pi)\) il vettore delle somme conservate.
-    Per ogni \((i,t)\in I\) si osserva un numero reale
+    Fissiamo una sottofamiglia \(I\) con almeno \(b-1\) somme per livello
+    e indichiamo con \(s_I(\pi)\) il vettore delle somme conservate.
+    Fissato \(\delta\geq 0\), per ogni \((i,t)\in I\) osserviamo
     \[
-       y_{i,t}=\Sigma_{i,t}(\pi)+e_{i,t},\qquad |e_{i,t}|\le\delta .
+       y_{i,t}=\Sigma_{i,t}(\pi)+e_{i,t},\qquad
+       e_{i,t}\in\mathbb R,\qquad |e_{i,t}|\le\delta.
     \]
-    Gli errori possono avere segni diversi e non si assume alcuna
-    distribuzione di probabilità. La garanzia richiesta deve valere per
-    ogni errore ammesso.
+    Le osservazioni sono reali e non si assume alcuna distribuzione
+    di probabilità degli errori. La garanzia deve valere per ogni
+    permutazione ammessa dal problema e per ogni scelta degli errori
+    entro il limite assegnato.
 
     \begin{theorem}[Soglie ottimali]\label{thm:noise}
+    Nel modello precedente, per ogni sottofamiglia \(I\) che soddisfi
+    la condizione della Proposizione~\ref{prop:min}, valgono le seguenti
+    soglie uniformi ottimali.
     Se \(\pi\) è nota come separabile, la ricostruzione è garantita
-    esattamente per \(\delta<b^{m-1}/2\). Se \(\pi\) è una permutazione
-    arbitraria, la decisione sulla separabilità è garantita esattamente
-    per \(\delta<1/2\).
+    se e solo se \(\delta<b^{m-1}/2\). Per una permutazione arbitraria,
+    il riconoscimento è garantito se e solo se \(\delta<1/2\).
     \end{theorem}
     \begin{proof}
-    Per due esiti separabili distinti, a qualche livello \(i\) le
+    Per due esiti separabili distinti \(\pi,\sigma\), a qualche livello \(i\) le
     permutazioni locali differiscono su almeno due cifre. Almeno una è
     osservata e le somme corrispondenti distano almeno
-    \(b^{m-1+i}\). La distanza minima in norma uniforme è proprio
+    \(b^{m-1+i}\). Il minimo di \(\|s_I(\pi)-s_I(\sigma)\|_\infty\) è proprio
     \(b^{m-1}\), raggiunta dall'identità e dalla trasposizione locale
     \((0\,1)\) al livello zero. Sotto la prima soglia si arrotonda
     \((y_{i,t}-C_i)/b^{m-1+i}\) all'intero più vicino e si completa
@@ -1422,9 +1432,18 @@ la conclusione nel modello digitale.
     soglia. Nessun procedimento può allora garantire la risposta.
     \end{proof}
 
-    L'ordine delle operazioni è importante. Con dati perturbati si arrotonda
-    prima di completare le liste. Sottraendo subito le somme osservate dal
-    totale si potrebbero accumulare fino a \(b-1\) errori.
+    L'ordine delle operazioni è importante. Per il riconoscimento si
+    arrotondano le somme osservate prima di recuperare quelle omesse.
+    Se al livello \(i\) manca la somma relativa a \(t\) e la si stima
+    subito per differenza, si ottiene
+    \[
+       \widehat{\Sigma}_{i,t}=\frac{N(N-1)}2-\sum_{u\ne t}y_{i,u},
+       \qquad
+       \bigl|\widehat{\Sigma}_{i,t}-\Sigma_{i,t}(\pi)\bigr|
+       =\Bigl|\sum_{u\ne t}e_{i,u}\Bigr|\le (b-1)\delta.
+    \]
+    Per la ricostruzione di un esito separabile si arrotondano invece
+    i valori normalizzati e poi si completa ciascuna permutazione locale.
 
 \section{Il caso delle ventisette carte}
 
@@ -1545,21 +1564,35 @@ la conclusione nel modello digitale.
 	come molteplicità completa del ciclo: il fattore \(8=2^3\) appartiene alla
 	storia globale del procedimento e non a una molteplicità locale del singolo
 	stadio. Ciò non esclude molteplicità già presenti in prefissi del ciclo.
-    Dopo \(k<3\) stadi, fissata la storia dei rovesciamenti, le \(6^k\)
-    scelte delle raccolte agiscono liberamente sui \(k\) livelli raggiunti.
-    Sugli altri rimane il solo complemento comune, determinato dalla parità
-    dei rovesciamenti. Le due parità danno insiemi disgiunti di esiti,
-    perché su almeno un livello si distinguono \(I_3\) e \(R_3\).
-    Al terzo stadio tutti i livelli sono raggiunti. I rapporti fra numero
-    di procedure e numero di esiti sono dunque
-    \(12/12=1\), \(144/72=2\) e \(1728/216=8\).
+
+    Dopo \(k\) stadi, con \(1\le k<3\), la composizione ha la forma
+    \(B_k\circ\MSC_3^k\), con \(B_k\in\mathcal H_{3,3}\), come si è visto
+    nel \S\,5.4. La rotazione residua \(\MSC_3^k\) è comune a tutte le
+    procedure della stessa lunghezza. Nei primi \(k\) fattori di \(B_k\)
+    compaiono, da sinistra a destra, le raccolte \(S_{k-1},\ldots,S_0\),
+    una per fattore, ciascuna preceduta e seguita da eventuali rovesciamenti.
+    Fissata la storia dei rovesciamenti, ciascuna raccolta determina
+    biunivocamente il proprio fattore. Le \(6^k\) successioni di raccolte
+    producono quindi altrettanti esiti distinti.
+
+    I restanti \(3-k\) fattori sono tutti \(I_3\) se il numero dei
+    rovesciamenti è pari e tutti \(R_3\) se è dispari. Le due parità
+    danno dunque insiemi disgiunti di esiti. Per ciascuna parità le
+    \(2^{k-1}\) storie binarie producono lo stesso insieme di esiti,
+    perché i primi \(k\) fattori possono assumere tutti i valori.
+    Per ogni storia e ogni esito compatibile la successione delle raccolte
+    è unica. Dopo uno stadio le \(12\) procedure danno \(12\) esiti,
+    ciascuno una volta. Dopo due stadi le \(144\) procedure danno \(72\)
+    esiti, ciascuno due volte. Al terzo stadio tutti i fattori sono
+    raggiunti e ciascuno dei \(216\) esiti ha una realizzazione per
+    ognuna delle otto storie binarie, per un totale di \(1728\) procedure.
 
 	\begin{example}[Una traiettoria ordinaria completa]
 		Prendiamo
 		\[
 		S_0=(0\,1\,2),\qquad S_1=(0\,1),\qquad S_2=(0\,2),
 		\]
-		e la storia
+		e scriviamo la storia dei rovesciamenti in ordine cronologico
 		\[
 		(\varepsilon_0,\varepsilon_1,\varepsilon_2)=(1,0,1).
 		\]
@@ -1684,6 +1717,14 @@ la conclusione nel modello digitale.
 	realizzano lo stesso esito conservano le molteplicità determinate nella
 	sezione~5.
 
+	Per entrambi i problemi il numero minimo di osservazioni in una
+	sottofamiglia fissata delle singole somme di fibra è \(m(b-1)\)
+	(Proposizione~\ref{prop:min}). Cambia invece la tolleranza agli errori.
+	Per il riconoscimento occorre \(\delta<1/2\). Se la separabilità è
+	già nota, la ricostruzione è garantita per \(\delta<b^{m-1}/2\).
+	La soglia ottimale aumenta dunque di un fattore \(b^{m-1}\)
+	(Teorema~\ref{thm:noise}).
+
 	\subsection{Rapporto con la letteratura e formulazione digitale}
 
 	Gli strumenti della trattazione appartengono a quadri matematici
@@ -1705,7 +1746,7 @@ la conclusione nel modello digitale.
 	Per il principio di unicità pertinente al presente modello, il riferimento
 	utilizzato è il Lemma~2.14 di Kemperman \cite[p.~282]{kemperman}:
 	un insieme additivo è determinato dai propri marginali. Il paragrafo \emph{Unicità additiva e rappresentazione per altezze}
-    del §6 esplicita il collegamento. La matrice binaria delle altezze
+    del \S\,6 esplicita il collegamento. La matrice binaria delle altezze
     ha \(m+1\) indici. Le somme di fibra ne fissano i marginali delle
     prime \(m\) coordinate e il multinsieme delle immagini fissa quello
     dell'ultima. Per la teoria dei marginali unidimensionali si veda
@@ -1720,15 +1761,16 @@ la conclusione nel modello digitale.
     riga e colonna e il multinsieme delle entrate, la matrice è unica.
     Nel nostro caso il multinsieme è già assegnato dalla biiettività.
 
-    Un precedente specifico per il gioco è lo studio di Medvedoff e
-    Morrison~\cite[p.~8, Teorema~2]{medvedoff}. Per le ventisette carte
-    gli autori riconoscono le azioni locali esaminando come si permutano
-    i gruppi, i sottogruppi e le carte al loro interno. Il gruppo di
-    base è lo stesso del §4. Ammettendo anche le rotazioni si ottiene
-    il prodotto semidiretto del §5.4. Passare dal taglio seguito
-    dall'intercalamento alla distribuzione seguita dalla raccolta
-    equivale a prendere i generatori inversi, a meno di rinominare
-    la permutazione dei mazzetti. Il gruppo generato resta invariato.
+    Nel caso delle ventisette carte, Medvedoff e Morrison
+    \cite[Teorema~2 e discussione precedente]{medvedoff} riconoscono
+    le azioni locali osservando come si permutano i gruppi di carte,
+    i sottogruppi e le carte al loro interno. Il gruppo di base è
+    quello del \S\,4. Gli autori dividono il mazzo in blocchi uguali,
+    li riordinano e ne intercalano le carte. L'operazione inversa
+    distribuisce ciclicamente le carte e ricompone i blocchi nell'ordine
+    originario. Al variare dell'ordine dei blocchi si ottengono così
+    gli stadi ordinari senza rovesciamento. Invertire i generatori
+    lascia invariato il gruppo generato, il prodotto semidiretto del \S\,5.4.
     Per le generalizzazioni e la classificazione dei gruppi di mescolamento
     si vedano \cite{amarra,xia}. Nel problema qui posto si dispone
     invece delle sole somme di fibra. La distinzione fra un singolo
@@ -1784,11 +1826,12 @@ la conclusione nel modello digitale.
 	inoltre distinguere la permutazione fisica del mazzo dalla contrazione
 	delle possibilità relative alla carta scelta.
 
-	La minimalità dimostrata riguarda le singole somme di fibra. Se si
-    ammettono altre misure, occorre precisarne il costo e la precisione.
-    Le soglie del §6 riguardano errori assoluti uniformemente limitati.
-    Restano da studiare la perdita di osservazioni in presenza di rumore
-    e il riconoscimento rispetto ad altre famiglie di partizioni.
+	La minimalità dimostrata riguarda sottofamiglie fissate di singole
+    somme di fibra. Se si ammettono altre misure, occorre precisarne
+    il costo e la precisione. Le soglie del \S\,6 riguardano errori assoluti
+    uniformemente limitati. Restano da studiare la perdita di osservazioni
+    in presenza di rumore e il riconoscimento rispetto ad altre famiglie
+    di partizioni.
 
 \appendix
 
@@ -1837,7 +1880,7 @@ la conclusione nel modello digitale.
 	K_{j,i}^{-1}=K_{i,j}=K_{j,i}^{\mathsf T}.
 	\]
 
-	Sia \(\tau\in S_i\) la permutazione che assegna alla colonna \(r\) la
+	Sia \(\tau\in \mathfrak{S}_i\) la permutazione che assegna alla colonna \(r\) la
 	posizione di blocco \(\tau(r)\), e sia \(P_\tau\) la sua matrice. Conservando
 	l'ordine interno delle colonne, il passaggio fisico è
 	\[
@@ -1929,19 +1972,19 @@ la conclusione nel modello digitale.
 		\bibitem{bolker}
 		E.~D. Bolker,
 		\emph{Gergonne's Card Trick, Positional Notation, and Radix Sort},
-		Mathematics Magazine \textbf{83} (2010), no.~1, 46--49.
+		Mathematics Magazine \textbf{83} (2010), n.~1, 46--49.
 		\href{https://doi.org/10.4169/002557010X479983}{doi:10.4169/002557010X479983}.
 
 		\bibitem{champanerkar-jani}
 		J. Champanerkar e M. Jani,
 		\emph{Using a Card Trick to Illustrate Fixed Points and Stability},
-		PRIMUS \textbf{25} (2015), no.~5, 473--483.
+		PRIMUS \textbf{25} (2015), n.~5, 473--483.
 		\href{https://doi.org/10.1080/10511970.2015.1031308}{doi:10.1080/10511970.2015.1031308}.
 
 		\bibitem{diaconis-graham-kantor}
 		P. Diaconis, R.~L. Graham e W.~M. Kantor,
 		\emph{The Mathematics of Perfect Shuffles},
-		Advances in Applied Mathematics \textbf{4} (1983), 175--196.
+		Advances in Applied Mathematics \textbf{4} (1983), n.~2, 175--196.
 		\href{https://doi.org/10.1016/0196-8858(83)90009-X}{doi:10.1016/0196-8858(83)90009-X}.
 
 		\bibitem{dangeli-donno}
@@ -1953,14 +1996,14 @@ la conclusione nel modello digitale.
 		\bibitem{henderson-searle}
 		H.~V. Henderson e S.~R. Searle,
 		\emph{The Vec-Permutation Matrix, the Vec Operator and Kronecker Products: A Review},
-		Linear and Multilinear Algebra \textbf{9} (1981), no.~4, 271--288.
+		Linear and Multilinear Algebra \textbf{9} (1981), n.~4, 271--288.
 		\href{https://doi.org/10.1080/03081088108817379}{doi:10.1080/03081088108817379}.
 
 		\bibitem{praeger-schneider}
 		C.~E. Praeger e C. Schneider,
 		\emph{Embedding permutation groups into wreath products in product action},
 		Journal of the Australian Mathematical Society \textbf{92} (2012),
-		no.~1, 127--136.
+		n.~1, 127--136.
 		\href{https://doi.org/10.1017/S1446788712000110}{doi:10.1017/S1446788712000110}.
 
 		\bibitem{bebeacua-et-al}
@@ -1972,20 +2015,20 @@ la conclusione nel modello digitale.
 		\bibitem{quintero}
 		R. Quintero,
 		\emph{On a Mathematical Model for an Old Card Trick},
-		Recreational Mathematics Magazine \textbf{4} (2017), no.~7, 65--77.
+		Recreational Mathematics Magazine \textbf{4} (2017), n.~7, 65--77.
 		\href{https://doi.org/10.1515/rmm-2017-0014}{doi:10.1515/rmm-2017-0014}.
 
 
 		\bibitem{kemperman}
 		J.~H.~B. Kemperman,
 		\emph{Sets of uniqueness and systems of inequalities having a unique solution},
-		Pacific Journal of Mathematics \textbf{148} (1991), no.~2, 275--301.
+		Pacific Journal of Mathematics \textbf{148} (1991), n.~2, 275--301.
 		\href{https://doi.org/10.2140/pjm.1991.148.275}{doi:10.2140/pjm.1991.148.275}.
 
 		\bibitem{fishburn-et-al}
 		P.~C. Fishburn, J.~C. Lagarias, J.~A. Reeds e L.~A. Shepp,
 		\emph{Sets uniquely determined by projections on axes II: Discrete case},
-		Discrete Mathematics \textbf{91} (1991), no.~2, 149--159.
+		Discrete Mathematics \textbf{91} (1991), n.~2, 149--159.
 		\href{https://doi.org/10.1016/0012-365X(91)90106-C}{doi:10.1016/0012-365X(91)90106-C}.
 
 	\bibitem{medvedoff}
@@ -1995,7 +2038,9 @@ la conclusione nel modello digitale.
 
     \bibitem{amarra}
     C. Amarra, L. Morgan e C.~E. Praeger, \emph{Generalised shuffle groups},
-    \href{https://arxiv.org/abs/1908.05128}{arXiv:1908.05128} (2019).
+    Israel Journal of Mathematics \textbf{244} (2021), n.~2, 807--856.
+    \href{https://doi.org/10.1007/s11856-021-2194-1}{doi:10.1007/s11856-021-2194-1}.
+    \href{https://arxiv.org/abs/1908.05128}{arXiv:1908.05128}.
 
     \bibitem{xia}
     B. Xia, J. Zhang, Z. Zhang e W. Zhu,
