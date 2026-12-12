@@ -7,7 +7,7 @@ procedure cannot produce.
 
 [Read the paper in Italian (PDF)](paper/Articolo.pdf) · [LaTeX source](paper/Articolo.tex) · [Main text](paper/articolo_corpo.tex)
 
-*Permutazioni digitalmente separabili nei giochi di carte su $b^m$ posizioni*
+*Permutazioni digitalmente separabili nei giochi di carte su b<sup>m</sup> posizioni*
 
 *Prodotti di Kronecker e ricostruzione da fibre digitali*
 
