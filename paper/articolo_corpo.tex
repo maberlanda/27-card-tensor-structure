@@ -13,7 +13,10 @@
 		Le somme delle immagini sulle fibre digitali ricostruiscono i fattori locali
 		e forniscono un criterio di riconoscimento fra tutte le permutazioni delle
 		\(b^m\) posizioni: dati compatibili con un esito separabile ne determinano
-		l'unicità anche nell'intero \(S_{b^m}\). Il rovesciamento globale e
+		l'unicità anche nell'intero \(\mathfrak{S}_{b^m}\). Per decidere la separabilità bastano
+        \(m(b-1)\) somme di fibra e nessuna sottofamiglia più piccola è sufficiente.
+        Si determinano le soglie di errore per la decisione e per la ricostruzione
+        di un esito separabile. Il rovesciamento globale e
 		un'estensione algebrica con controlli locali indipendenti conservano la
 		classe finale e introducono molteplicità uniformi, determinate
 		esplicitamente. Il caso \(27=3^3\) illustra la teoria; un'appendice
@@ -61,7 +64,7 @@
 	\]
 	e un mazzo di \(N=b^m\) carte. In ciascuno dei \(m\) stadi il mazzo viene
 	distribuito ciclicamente in \(b\) mazzetti, conservando l'ordine interno, e i
-	mazzetti vengono raccolti secondo una permutazione di \(S_b\) stabilita per
+	mazzetti vengono raccolti secondo una permutazione di \(\mathfrak{S}_b\) stabilita per
 	quello stadio. È inoltre ammesso, in ciascuno stadio, un rovesciamento globale
 	prefissato del mazzo, applicato prima della distribuzione. Il modello non
 	considera controlli adattivi dipendenti dalla posizione di una carta. Nel sottocaso senza rovesciamenti, la successione delle
@@ -70,23 +73,27 @@
 	\boldsymbol{\rho}
 	=
 	(\rho_{m-1},\dots,\rho_0)
-	\in S_b^m.
+	\in \mathfrak{S}_b^m.
 	\]
 	Con i rovesciamenti, la storia fisica comprende anche una parola binaria
 	\(\boldsymbol{\varepsilon}\in\{0,1\}^m\); il ciclo completo assorbe tali
 	rovesciamenti in un codice locale effettivo, ancora appartenente a
-	\(S_b^m\), che determina la permutazione globale delle \(b^m\) posizioni.
+	\(\mathfrak{S}_b^m\), che determina la permutazione globale delle \(b^m\) posizioni.
 
 	Il problema specifico è comprendere come la distribuzione e la raccolta
 	fisiche si traducano nel formalismo tensoriale. La domanda centrale non
 	riguarda soltanto il calcolo della permutazione finale.
-	Occorre riconoscere, fra tutti gli elementi di \(S_{b^m}\), quelli che possono
+	Occorre riconoscere, fra tutti gli elementi di \(\mathfrak{S}_{b^m}\), quelli che possono
 	nascere dal procedimento, individuare la fattorizzazione locale nascosta nella
 	loro azione e stabilire quali informazioni aggregate siano sufficienti a
 	ricostruirla. La scrittura posizionale, il prodotto tensoriale e l'azione del
-	prodotto diretto \(S_b^m\) convergono così nello stesso problema.
-	Le somme di fibra sono considerate come dati aggregati della permutazione,
-	senza presupporne proprietà di minimalità o vantaggi computazionali.
+	prodotto diretto \(\mathfrak{S}_b^m\) convergono così nello stesso problema.
+	Supponiamo che, dopo una partita, si siano conservate soltanto le somme
+    delle posizioni di arrivo delle carte che avevano una certa cifra in comune
+    nell'indirizzo iniziale. Si può ancora stabilire se il mazzo sia un esito
+    del gioco? Il lettore interessato a questa domanda può passare dalla
+    caratterizzazione del §4 al §6. Contiamo i dati conservati, senza supporre
+    che il loro calcolo richieda meno lavoro della lettura del mazzo.
 
 	Il ciclo fisico viene dapprima descritto mediante una rotazione dei fattori
 	tensoriali; dopo \(m\) stadi la rotazione si chiude e la matrice globale si
@@ -115,13 +122,17 @@
 	Teorema~\ref{thm:criterio-fibra} mostra che le somme non consentono soltanto
 	di ricostruire i fattori entro la classe separabile, ma caratterizzano ogni
 	suo elemento anche fra tutte le permutazioni delle \(b^m\) posizioni.
-	Il collegamento sistematico fra procedimento fisico, classe coordinata e
-	criterio inverso costituisce il contributo del lavoro; gli strumenti
-	tensoriali e di teoria dei gruppi restano quelli standard richiamati sopra.
+	La Proposizione~\ref{prop:min} precisa quante somme occorrono.
+    Il Teorema~\ref{thm:noise} distingue la tolleranza agli errori nei due
+    problemi. Conoscere in anticipo l'appartenenza alla classe permette
+    di ricostruire il codice anche quando gli errori renderebbero incerta
+    la decisione di appartenenza.
 
 	\section{Modello posizionale e procedura ordinaria}
 
-	Iniziamo dal sottocaso ordinario, nel quale non intervengono rovesciamenti.
+	Chiamiamo ordinario il modello fisico con una raccolta per stadio e
+    l'eventuale rovesciamento globale descritto nel §5.2. Iniziamo dal caso
+    senza rovesciamenti.
 	Questa scelta serve a isolare la ricorrenza posizionale di base; la sezione
 	dedicata ai rovesciamenti mostrerà che il rovesciamento globale può essere aggiunto senza
 	uscire dalla classe delle trasformazioni digitalmente separabili.
@@ -163,7 +174,7 @@
 	q=\left\lfloor\frac{x}{b}\right\rfloor
 	\]
 	viene distribuita nel mazzetto identificato dal resto \(r\). Se una
-	permutazione \(\rho\in S_b\) colloca quel mazzetto nella posizione di blocco
+	permutazione \(\rho\in \mathfrak{S}_b\) colloca quel mazzetto nella posizione di blocco
 	\(\rho(r)\), la nuova posizione è
 	\[
 	x'
@@ -175,24 +186,22 @@
 	La cifra meno significativa viene così estratta dall'indirizzo e reinserita
 	come cifra più significativa, dopo l'azione della permutazione di raccolta.
 
-	\begin{proposition}[Ricorrenza posizionale]
-		Siano \(\rho_0,\dots,\rho_{k-1}\in S_b\) le permutazioni usate nei primi
+	Con tre mazzetti, la raccolta \(\rho=(0\,1\,2)\) assegna ai mazzetti
+    \(0,1,2\) le sedi \(1,2,0\). Per eseguirla disponiamo
+    i mazzetti nell’ordine \(2,0,1\).
+    L'ordine fisico si legge in \(\rho^{-1}\).
+
+    \begin{proposition}[Ricorrenza posizionale]
+		Siano \(\rho_0,\dots,\rho_{k-1}\in \mathfrak{S}_b\) le permutazioni usate nei primi
 		\(k\) stadi, con \(1\le k\le m\), e sia
 		\[
 		x_0=(a_{m-1}\cdots a_0)_b.
 		\]
 		Allora
 		\[
-		\begin{aligned}
-			x_k
-			={}&
-			\rho_{k-1}(a_{k-1})b^{m-1}
-			+\rho_{k-2}(a_{k-2})b^{m-2}
-			+\cdots
-			+\rho_0(a_0)b^{m-k}
-			+\left\lfloor\frac{x_0}{b^k}\right\rfloor
-		\end{aligned}
-		\]
+		x_k=\left\lfloor\frac{x_0}{b^k}\right\rfloor
+        +\sum_{j=0}^{k-1}b^{m-k+j}\rho_j(a_j).
+        \]
 		In particolare, dopo \(m\) stadi,
 		\[
 		x_m
@@ -264,7 +273,7 @@
 
 	ordinando quindi i vettori di base secondo il valore crescente di \(\val\). Con questa identificazione, la matrice tensoriale rappresenta direttamente l'azione sulle posizioni numerate da \(0\) a \(b^m-1\).
 
-	Per ogni \(\sigma\in S_b\), indichiamo con \(P_\sigma\) la matrice di
+	Per ogni \(\sigma\in \mathfrak{S}_b\), indichiamo con \(P_\sigma\) la matrice di
 	permutazione definita da
 	\[
 	P_\sigma e_r=e_{\sigma(r)}.
@@ -304,7 +313,8 @@
 		e_{\rho_1(a_1)}\otimes e_{\rho_0(a_0)}
 		\otimes e_{a_{m-1}}\otimes\cdots\otimes e_{a_2}.
 		\]
-		Proseguendo per \(m\) stadi, ciascuna cifra viene esposta una volta
+		Per \(m=2\) il prodotto residuo dei fattori con indice da \(m-1\)
+        a \(2\) è vuoto e si omette. Proseguendo per \(m\) stadi, ciascuna cifra viene esposta una volta
 		all'azione della permutazione corrispondente e i fattori ritornano
 		nell'ordine iniziale. Il risultato è
 		\[
@@ -313,7 +323,7 @@
 		e_{\rho_0(a_0)},
 		\]
 		che coincide con l'azione di
-		\(S_{m-1}\otimes\cdots\otimes S_0\). I tensori elementari formano una base,
+		\(S_{m-1}\otimes\cdots\otimes S_0\). I tensori \(e_\alpha\) così definiti formano una base,
 		perciò i due operatori sono uguali.
 	\end{proof}
 
@@ -336,7 +346,7 @@
 	\boldsymbol{\rho}
 	=
 	(\rho_{m-1},\dots,\rho_0)
-	\in S_b^m.
+	\in \mathfrak{S}_b^m.
 	\]
 	Esso definisce la trasformazione globale
 	\[
@@ -376,8 +386,8 @@
 	Ogni fibra ha cardinalità \(b^{m-1}\).
 
 	\begin{definition}
-		Una permutazione \(\pi\in S_{b^m}\) è \emph{digitalmente separabile} se
-		esistono permutazioni \(\rho_0,\dots,\rho_{m-1}\in S_b\) tali che
+		Una permutazione \(\pi\in \mathfrak{S}_{b^m}\) è \emph{digitalmente separabile} se
+		esistono permutazioni \(\rho_0,\dots,\rho_{m-1}\in \mathfrak{S}_b\) tali che
 		\[
 		d_i(\pi(x))
 		=
@@ -390,13 +400,13 @@
 	senza conoscere in anticipo il codice che l'ha prodotta.
 
 	\begin{theorem}[Caratterizzazione intrinseca e fattorizzazione]\label{thm:caratterizzazione-separabile}
-		Per una permutazione \(\pi\in S_{b^m}\), le seguenti proprietà sono
+		Per una permutazione \(\pi\in \mathfrak{S}_{b^m}\), le seguenti proprietà sono
 		equivalenti.
 		\begin{enumerate}
 			\item Esiste un codice unico
 			\[
 			\boldsymbol{\rho}
-			=(\rho_{m-1},\dots,\rho_0)\in S_b^m
+			=(\rho_{m-1},\dots,\rho_0)\in \mathfrak{S}_b^m
 			\]
 			tale che \(\pi=\pi_{\boldsymbol{\rho}}\).
 
@@ -440,7 +450,7 @@
 		\(F_{i,u}\), della medesima cardinalità.
 		Questo contraddirebbe l'iniettività di \(\pi\).
 		La funzione \(\rho_i\) è quindi iniettiva e, poiché \(\Db\) è finito,
-		appartiene a \(S_b\).
+		appartiene a \(\mathfrak{S}_b\).
 
 		Per ogni posizione \(x\), le cifre di \(\pi(x)\) sono allora
 		\[
@@ -481,12 +491,12 @@
 	\begin{corollary}
 		L'applicazione
 		\[
-		\Phi:S_b^m\longrightarrow S_{b^m},
+		\Phi:\mathfrak{S}_b^m\longrightarrow \mathfrak{S}_{b^m},
 		\qquad
 		\boldsymbol{\rho}\longmapsto\pi_{\boldsymbol{\rho}},
 		\]
 		è un omomorfismo iniettivo. La sua immagine coincide con il gruppo delle
-		permutazioni digitalmente separabili ed è isomorfa a \(S_b^m\).
+		permutazioni digitalmente separabili ed è isomorfa a \(\mathfrak{S}_b^m\).
 	\end{corollary}
 
 	\begin{proof}
@@ -502,16 +512,16 @@
 
 	Poniamo
 	\[
-	\mathcal H_{b,m}=\{Q_{m-1}\otimes\cdots\otimes Q_0:Q_i\in S_b\}
-	\cong S_b^m.
+	\mathcal H_{b,m}=\{Q_{m-1}\otimes\cdots\otimes Q_0:Q_i\in \mathfrak{S}_b\}
+	\cong \mathfrak{S}_b^m.
 	\]
 	La rappresentazione mediante fattori locali nell'ordine tensoriale fissato è
 	iniettiva e
 	\[
 	|\mathcal H_{b,m}|=(b!)^m.
 	\]
-	Nella naturale azione su \(\Db^m\), questo è il gruppo base \(S_b^m\)
-	del prodotto intrecciato \(S_b\wr S_m\) in azione prodotto
+	Nella naturale azione su \(\Db^m\), questo è il gruppo base \(\mathfrak{S}_b^m\)
+	del prodotto intrecciato \(\mathfrak{S}_b\wr \mathfrak{S}_m\) in azione prodotto
 	\cite[sezione~1.1]{praeger-schneider}. Si tratta di una struttura standard
 	di azioni coordinate. Dal Teorema~3.1 segue inoltre che, al variare delle
 	\(m\) raccolte locali, il ciclo fisico realizza precisamente tutti gli
@@ -520,10 +530,10 @@
 
 	Nel caso \(b=m=3\), si ottiene
 	\[
-	S_3^3\hookrightarrow S_{27}.
+	\mathfrak{S}_3^3\hookrightarrow \mathfrak{S}_{27}.
 	\]
 	L'immagine contiene \(6^3=216\) permutazioni, una sottoclasse fortemente
-	vincolata dei \(27!\) elementi di \(S_{27}\).
+	vincolata dei \(27!\) elementi di \(\mathfrak{S}_{27}\).
 
 	
 \section{Rovesciamenti e forma fondamentale dello stadio}
@@ -580,7 +590,7 @@
 	\]
 	Nella base tensoriale il corrispondente operatore è dunque
 	\[
-	J_b
+	J_{b,m}
 	=
 	R_b^{\otimes m}.
 	\]
@@ -626,7 +636,7 @@
 	\subsection{Il modello ordinario con rovesciamento globale}
 
 	Nel modello ordinario la raccolta agisce su un solo livello alla volta.
-	Indichiamo con \(S_h\in S_b\) la matrice della raccolta fisica allo stadio
+	Indichiamo con \(S_h\in \mathfrak{S}_b\) la matrice della raccolta fisica allo stadio
 	\(h\). I due blocchi della forma fondamentale sono
 	\[
 	P_h
@@ -637,7 +647,7 @@
 	\[
 	J_h
 	=
-	J_b^{\varepsilon_h}
+	J_{b,m}^{\varepsilon_h}
 	=
 	(R_b^{\varepsilon_h})^{\otimes m},
 	\qquad
@@ -676,7 +686,7 @@
 		\]
 		la mappa dalle \(m\) raccolte
 		\[
-		(S_{m-1},\dots,S_0)\in S_b^m
+		(S_{m-1},\dots,S_0)\in \mathfrak{S}_b^m
 		\]
 		alla trasformazione finale digitalmente separabile è biunivoca.
 		Di conseguenza ogni trasformazione finale possiede esattamente
@@ -732,11 +742,11 @@
 		a \(\{I_b,R_b\}\).
 
 		La moltiplicazione a sinistra o a destra per una permutazione fissata è
-		una biiezione di \(S_b\) in sé. Perciò, fissata
+		una biiezione di \(\mathfrak{S}_b\) in sé. Perciò, fissata
 		\(\boldsymbol{\varepsilon}\), ciascuna \(S_h\) determina
 		biunivocamente il fattore locale finale del livello che essa raggiunge.
 		I \(m\) livelli sono indipendenti, dunque la mappa complessiva
-		\(S_b^m\to S_b^m\) è biunivoca.
+		\(\mathfrak{S}_b^m\to \mathfrak{S}_b^m\) è biunivoca.
 
 		Le storie binarie possibili sono \(2^m\). Per ognuna di esse esiste
 		quindi una e una sola \(m\)-upla di raccolte che realizza una
@@ -798,7 +808,7 @@
 
 	La famiglia dei controlli può essere ampliata mantenendo invariata
 	l'architettura dello stadio. Usiamo il gruppo
-	\(\mathcal H_{b,m}\cong S_b^m\) introdotto nella sezione precedente.
+	\(\mathcal H_{b,m}\cong \mathfrak{S}_b^m\) introdotto nella sezione precedente.
 	Si tratta di un'estensione tensoriale e algebrica: i controlli indipendenti
 	su tutti i fattori non rappresentano semplicemente le normali raccolte
 	fisiche del gioco. Le formule e i conteggi seguenti riguardano lo spazio
@@ -810,7 +820,7 @@
 	=
 	P_{m-1,h}\otimes\cdots\otimes P_{0,h},
 	\qquad
-	P_{i,h}\in S_b,
+	P_{i,h}\in \mathfrak{S}_b,
 	\]
 	e
 	\[
@@ -849,37 +859,10 @@
 	P_h\circ\vartheta(J_h)\circ\MSC_m.
 	\end{aligned}
 	\]
-	La rotazione degli esponenti è
-	\[
-	\vartheta(J_h)
-	=
-	R_b^{\varepsilon_{0,h}}
-	\otimes
-	R_b^{\varepsilon_{m-1,h}}
-	\otimes\cdots\otimes
-	R_b^{\varepsilon_{1,h}}.
-	\]
-
-	Prima di introdurre una notazione abbreviata, componiamo direttamente gli
-	\(m\) stadi:
-	\[
-	\begin{aligned}
-	T
-	&=
-	(P_{m-1}\circ\MSC_m\circ J_{m-1})
-	\circ\cdots\circ
-	(P_0\circ\MSC_m\circ J_0)\\
-	&=
-	\bigl(P_{m-1}\circ\vartheta(J_{m-1})\bigr)
-	\circ
-	\vartheta\!\bigl(P_{m-2}\circ\vartheta(J_{m-2})\bigr)
-	\circ \cdots \circ\vartheta^{m-1}\!\bigl(P_0\circ\vartheta(J_0)\bigr),
-	\end{aligned}
-	\]
-	dove la copia finale di \(\MSC_m^m\) è scomparsa perché
-	\(\MSC_m^m=I\).
-
-	A questo punto introduciamo il \emph{blocco effettivo}
+	Nel caso globale si aveva \(\vartheta(J_h)=J_h\). Qui, invece,
+    l'esponente che raggiunge il livello \(i\) proviene dal livello
+    \((i+1)\bmod m\). Per tenere conto del trasporto introduciamo il
+\emph{blocco effettivo}
 	\[
 	\boxed{
 	A_h
@@ -1014,20 +997,10 @@
 
 	\subsection{Formula locale del blocco effettivo}
 
-	Nella famiglia estesa,
-	\[
-	A_h
-	=
-	(P_{m-1,h}\circ R_b^{\varepsilon_{0,h}})
-	\otimes
-	(P_{m-2,h}\circ R_b^{\varepsilon_{m-1,h}})
-	\otimes\cdots\otimes
-	(P_{0,h}\circ R_b^{\varepsilon_{1,h}}).
-	\]
-	Per evitare ambiguità nei casi piccoli, indicando con \(Q_{i,h}\) il
-	fattore locale del blocco effettivo si può scrivere
-	\[
-	\boxed{
+	Scriviamo \(A_h=Q_{m-1,h}\otimes\cdots\otimes Q_{0,h}\).
+    Nella famiglia estesa, per \(0\le i<m\), si ha
+    \[
+\boxed{
 	Q_{i,h}
 	=
 	P_{i,h}\circ
@@ -1190,20 +1163,20 @@
 	\end{proof}
 
 	\begin{remark}
-		La famiglia completa delle statistiche \(\Sigma_{i,t}\) è sufficiente, ma
-		non se ne afferma la minimalità. Per ciascun livello, una volta ricostruiti
-		\(b-1\) valori della permutazione locale, l'ultimo è determinato dai
-		precedenti.
+		Per ciascun livello la somma delle \(b\) statistiche è
+        \(N(N-1)/2\), poiché le fibre ripartiscono le \(N=b^m\) posizioni.
+        Si può quindi omettere una somma per livello anche quando
+        la separabilità è ancora da accertare.
 	\end{remark}
 
 	Il risultato seguente supera la ricostruzione interna del Corollario~6.2:
 	se una permutazione arbitraria di \(X\) produce somme di fibra compatibili
 	con un elemento separabile, deve coincidere con esso. L'unicità vale quindi
-	nell'intero \(S_{b^m}\), senza assumere la separabilità della permutazione
+	nell'intero \(\mathfrak{S}_{b^m}\), senza assumere la separabilità della permutazione
 	da riconoscere.
 
 	\begin{theorem}[Criterio di riconoscimento mediante somme di fibra]\label{thm:criterio-fibra}
-		Sia \(\pi\in S_{b^m}\) una permutazione arbitraria. Per ogni \(i,t\)
+		Sia \(\pi\in \mathfrak{S}_{b^m}\) una permutazione arbitraria. Per ogni \(i,t\)
 		calcoliamo
 		\[
 		\Sigma_{i,t}(\pi)=\sum_{x\in F_{i,t}}\pi(x),
@@ -1342,11 +1315,11 @@ la conclusione nel modello digitale.
 		\((C_0,C_1,C_2)=(12,10,6)\) e coefficienti \((4,8,16)\), la
 		formula restituisce \(\rho_0=(0\,1)\), \(\rho_1=\mathrm{id}\),
 		\(\rho_2=(0\,1)\); il Teorema~\ref{thm:criterio-fibra} certifica
-		anche l'unicità di questa permutazione in \(S_8\).
+		anche l'unicità di questa permutazione in \(\mathfrak{S}_8\).
 	\end{example}
 
 	\begin{example}[Rifiuto di una permutazione non separabile]
-		Ancora per \(b=2\), \(m=3\), sia \(\pi=(0\,1)\in S_8\), con
+		Ancora per \(b=2\), \(m=3\), sia \(\pi=(0\,1)\in \mathfrak{S}_8\), con
 		le altre posizioni fisse. Sulla fibra \(F_{0,0}=\{0,2,4,6\}\), le
 		immagini \(1\) e \(2\) hanno cifre meno significative diverse, perciò
 		\(\pi\) non è digitalmente separabile. Le somme al livello \(0\) sono
@@ -1359,7 +1332,101 @@ la conclusione nel modello digitale.
 		permutazione di \(D_2\), e il test rifiuta \(\pi\) già a questo livello.
 	\end{example}
 
-	\section{Il caso delle ventisette carte}
+	    \begin{example}[Cifre lecite e immagini ripetute]
+    Per \(b=3\) e \(m=2\), disponiamo le immagini di \(3q+r\) nella riga
+    \(q\) e nella colonna \(r\). Consideriamo
+    \[
+    \begin{array}{ccc|r}
+    0&1&2&3\\
+    4&5&3&12\\
+    8&6&7&21\\ \hline
+    12&12&12&
+    \end{array}
+    \]
+    Con \(C_0=9\) e \(C_1=3\), dalle colonne si ricava \((1,1,1)\)
+    e dalle righe \((0,1,2)\). Tutti i candidati sono cifre di \(D_3\).
+    Il primo livello fallisce il controllo di iniettività.
+    \end{example}
+
+    \subsection{Quante somme occorre conservare?}
+
+    Consideriamo le \(mb\) somme come osservazioni singole. Per riconoscere
+    una permutazione basta rispondere alla domanda se essa sia separabile.
+    Per ricostruirla si deve anche determinarne il codice.
+
+    \begin{proposition}[Sottofamiglie minime]\label{prop:min}
+    Una sottofamiglia delle somme di fibra permette di decidere la
+    separabilità di ogni permutazione se e solo se contiene almeno
+    \(b-1\) somme per ciascun livello. La stessa condizione è necessaria
+    e sufficiente per ricostruire ogni permutazione già nota come separabile.
+    Il minimo in entrambi i problemi è \(m(b-1)\).
+    \end{proposition}
+
+    \begin{proof}
+    Una sola somma mancante per livello si recupera per differenza, come
+    nell'Osservazione~6.3. Si applica allora il Teorema~\ref{thm:criterio-fibra}.
+
+    Supponiamo ora che al livello \(i\) manchino le somme relative a
+    \(u\ne v\). Partiamo dall'identità. In ogni coppia di indirizzi che
+    coincidono fuori dal livello \(i\) e hanno in quel posto \(u\) e \(v\),
+    possiamo scambiare le due immagini senza alterare i dati osservati.
+    Infatti, a ogni altro livello i due indirizzi stanno nella stessa fibra.
+
+    Se scambiamo tutte le \(b^{m-1}\) coppie otteniamo la trasposizione
+    locale \((u\,v)\), quindi un secondo esito separabile. La ricostruzione
+    è impossibile. Se scambiamo una sola coppia, la cifra di arrivo al
+    livello \(i\) varia sulla fibra di \(u\), perché \(b^{m-1}\ge2\).
+    Questo esito non è separabile. È dunque impossibile persino il
+    riconoscimento.
+    \end{proof}
+
+    \subsection{Due soglie per gli errori di osservazione}
+
+    Fissiamo una sottofamiglia \(I\) che soddisfi la Proposizione~\ref{prop:min}.
+    Indichiamo con \(s_I(\pi)\) il vettore delle somme conservate.
+    Per ogni \((i,t)\in I\) si osserva un numero reale
+    \[
+       y_{i,t}=\Sigma_{i,t}(\pi)+e_{i,t},\qquad |e_{i,t}|\le\delta .
+    \]
+    Gli errori possono avere segni diversi e non si assume alcuna
+    distribuzione di probabilità. La garanzia richiesta deve valere per
+    ogni errore ammesso.
+
+    \begin{theorem}[Soglie ottimali]\label{thm:noise}
+    Se \(\pi\) è nota come separabile, la ricostruzione è garantita
+    esattamente per \(\delta<b^{m-1}/2\). Se \(\pi\) è una permutazione
+    arbitraria, la decisione sulla separabilità è garantita esattamente
+    per \(\delta<1/2\).
+    \end{theorem}
+    \begin{proof}
+    Per due esiti separabili distinti, a qualche livello \(i\) le
+    permutazioni locali differiscono su almeno due cifre. Almeno una è
+    osservata e le somme corrispondenti distano almeno
+    \(b^{m-1+i}\). La distanza minima in norma uniforme è proprio
+    \(b^{m-1}\), raggiunta dall'identità e dalla trasposizione locale
+    \((0\,1)\) al livello zero. Sotto la prima soglia si arrotonda
+    \((y_{i,t}-C_i)/b^{m-1+i}\) all'intero più vicino e si completa
+    ciascuna lista con l'eventuale cifra mancante.
+
+    Per la decisione, vettori di classi opposte sono distinti per la
+    Proposizione~\ref{prop:min} e hanno coordinate intere. La distanza
+    uniforme è dunque almeno uno. Lo scambio delle sole immagini di
+    \(0\) e \(1\) nell'identità produce un esito non separabile e varia
+    di un'unità le sole somme di livello zero relative a \(0\) e \(1\).
+    Almeno una è osservata. La distanza uno è quindi raggiunta.
+    Sotto la seconda soglia si arrotondano direttamente le somme,
+    si recuperano quelle omesse e si applica il criterio.
+
+    In entrambi i casi il punto medio dei due vettori che realizzano
+    la distanza minima è compatibile con entrambi gli esiti alla rispettiva
+    soglia. Nessun procedimento può allora garantire la risposta.
+    \end{proof}
+
+    L'ordine delle operazioni è importante. Con dati perturbati si arrotonda
+    prima di completare le liste. Sottraendo subito le somme osservate dal
+    totale si potrebbero accumulare fino a \(b-1\) errori.
+
+\section{Il caso delle ventisette carte}
 
 	Per \(b=m=3\), le posizioni sono numerate da \(0\) a \(26\) e ogni posizione
 	ha la forma
@@ -1395,23 +1462,25 @@ la conclusione nel modello digitale.
 	Le differenze consecutive sono \(9\), \(27\) e \(81\), in accordo con i
 	coefficienti \(3^{2+i}\).
 
-	\begin{example}[Ricostruzione di un codice]
-		Si consideri il codice
-		\[
-		\boldsymbol{\rho}
-		=
-		(\rho_2,\rho_1,\rho_0),
-		\]
-		con
-		\[
-		\rho_0=(0\,1\,2),
-		\qquad
-		\rho_1=(0\,2),
-		\qquad
-		\rho_2=(0\,1),
-		\]
-		dove i cicli agiscono su \(\{0,1,2\}\). Le statistiche di fibra sono
-		\[
+	Nel caso delle ventisette carte bastano sei somme. Le sottofamiglie
+    minime sono \(3^3=27\), poiché in ogni riga si sceglie quale somma omettere.
+    Il totale di ogni riga è \(351\). Se sappiamo che il mazzo è un esito
+    del gioco, la distanza minima fra due vettori di somme è \(9\).
+    Possiamo perciò correggere errori interi di ampiezza fino a \(4\)
+    per somma. Se invece vogliamo stabilire se il mazzo possa provenire
+    dal gioco, basta un errore unitario a rendere incerta la risposta.
+    Ad esempio, omettendo la somma relativa a \(t=1\) al livello zero,
+    lo scambio delle sole carte \(0\) e \(1\) nell'identità cambia
+    un unico dato conservato, da \(108\) a \(109\).
+
+    \begin{example}[Ricostruzione di un codice]
+        \begin{samepage}
+        Sia \(\boldsymbol{\rho}=(\rho_2,\rho_1,\rho_0)\), con
+        \[
+        \rho_0=(0\,1\,2),\qquad \rho_1=(0\,2),\qquad \rho_2=(0\,1).
+        \]
+        Le statistiche di fibra sono
+        \[
 		\begin{array}{c@{\qquad}ccc}
 			\toprule
 			i & \Sigma_{i,0} & \Sigma_{i,1} & \Sigma_{i,2}\\
@@ -1422,7 +1491,8 @@ la conclusione nel modello digitale.
 			\bottomrule
 		\end{array}
 		\]
-		La formula di ricostruzione restituisce, per il livello \(0\),
+		\end{samepage}
+        La formula di ricostruzione restituisce, per il livello \(0\),
 		\[
 		(\rho_0(0),\rho_0(1),\rho_0(2))
 		=
@@ -1475,6 +1545,14 @@ la conclusione nel modello digitale.
 	come molteplicità completa del ciclo: il fattore \(8=2^3\) appartiene alla
 	storia globale del procedimento e non a una molteplicità locale del singolo
 	stadio. Ciò non esclude molteplicità già presenti in prefissi del ciclo.
+    Dopo \(k<3\) stadi, fissata la storia dei rovesciamenti, le \(6^k\)
+    scelte delle raccolte agiscono liberamente sui \(k\) livelli raggiunti.
+    Sugli altri rimane il solo complemento comune, determinato dalla parità
+    dei rovesciamenti. Le due parità danno insiemi disgiunti di esiti,
+    perché su almeno un livello si distinguono \(I_3\) e \(R_3\).
+    Al terzo stadio tutti i livelli sono raggiunti. I rapporti fra numero
+    di procedure e numero di esiti sono dunque
+    \(12/12=1\), \(144/72=2\) e \(1728/216=8\).
 
 	\begin{example}[Una traiettoria ordinaria completa]
 		Prendiamo
@@ -1539,7 +1617,7 @@ la conclusione nel modello digitale.
 		Per
 		\[
 		\boldsymbol{\rho}
-		=(\rho_{m-1},\dots,\rho_0)\in S_b^m
+		=(\rho_{m-1},\dots,\rho_0)\in \mathfrak{S}_b^m
 		\]
 		valgono
 		\[
@@ -1573,13 +1651,17 @@ la conclusione nel modello digitale.
 	più in generale, gli stessi invarianti della permutazione globale.
 
 	\begin{remark}
-		In \(S_b\) le classi di coniugio sono determinate dal tipo di ciclo e sono
+		In \(\mathfrak{S}_b\) le classi di coniugio sono determinate dal tipo di ciclo e sono
 		quindi indicizzate dalle partizioni di \(b\). Le classi di coniugio del
-		gruppo interno \(S_b^m\) sono scelte indipendentemente nei fattori e sono
+		gruppo interno \(\mathfrak{S}_b^m\) sono scelte indipendentemente nei fattori e sono
 		perciò \(p(b)^m\), dove \(p(b)\) è il numero delle partizioni di \(b\). Per \(b=m=3\) se ne ottengono \(3^3=27\).
 		Questa classificazione riguarda il gruppo digitalmente separabile; la
-		coniugazione nel gruppo ambiente \(S_{b^m}\) può fondere classi interne
-		distinte di \(S_b^m\).
+		coniugazione nel gruppo ambiente \(\mathfrak{S}_{b^m}\) può fondere classi interne
+		distinte di \(\mathfrak{S}_b^m\).
+        Una trasposizione sul solo livello \(0\) e la stessa trasposizione
+        sul solo livello \(1\) non sono coniugate internamente, poiché
+        la coniugazione componente per componente lascia fisse le identità.
+        Lo scambio delle due coordinate le coniuga nel gruppo ambiente.
 	\end{remark}
 
 	\section{Discussione conclusiva}
@@ -1590,7 +1672,7 @@ la conclusione nel modello digitale.
 	distribuzione e raccolta come una rotazione delle coordinate digitali
 	seguita da un'azione locale. Dopo \(m\) stadi la rotazione si chiude e gli
 	esiti costituiscono precisamente il gruppo delle trasformazioni
-	digitalmente separabili, isomorfo a \(S_b^m\). La preservazione delle
+	digitalmente separabili, isomorfo a \(\mathfrak{S}_b^m\). La preservazione delle
 	partizioni digitali caratterizza questa classe e determina univocamente
 	le sue componenti locali.
 
@@ -1622,9 +1704,36 @@ la conclusione nel modello digitale.
 	lavoro di Fishburn, Lagarias, Reeds e Shepp \cite{fishburn-et-al}.
 	Per il principio di unicità pertinente al presente modello, il riferimento
 	utilizzato è il Lemma~2.14 di Kemperman \cite[p.~282]{kemperman}:
-	un insieme additivo è determinato dai propri marginali. L'osservazione
-	successiva al Teorema~\ref{thm:criterio-fibra} esplicita il collegamento,
-	rappresentando i valori della permutazione mediante altezze.
+	un insieme additivo è determinato dai propri marginali. Il paragrafo \emph{Unicità additiva e rappresentazione per altezze}
+    del §6 esplicita il collegamento. La matrice binaria delle altezze
+    ha \(m+1\) indici. Le somme di fibra ne fissano i marginali delle
+    prime \(m\) coordinate e il multinsieme delle immagini fissa quello
+    dell'ultima. Per la teoria dei marginali unidimensionali si veda
+    Vallejo~\cite{vallejo}.
+
+    Per \(m=2\) esiste anche una lettura diretta. La matrice
+    \(B_{qr}=b\rho_1(q)+\rho_0(r)\) è additiva nel senso di
+    Avella-Alaminos e Vallejo~\cite[Teorema~7.2]{avella}.
+    Infatti l'ordine delle sue entrate è realizzato dalle somme dei
+    pesi \(b\rho_1(q)\) e \(\rho_0(r)\). La proprietà di
+    \(\pi\)-unicità lì stabilita significa che, fissate le somme di
+    riga e colonna e il multinsieme delle entrate, la matrice è unica.
+    Nel nostro caso il multinsieme è già assegnato dalla biiettività.
+
+    Un precedente specifico per il gioco è lo studio di Medvedoff e
+    Morrison~\cite[p.~8, Teorema~2]{medvedoff}. Per le ventisette carte
+    gli autori riconoscono le azioni locali esaminando come si permutano
+    i gruppi, i sottogruppi e le carte al loro interno. Il gruppo di
+    base è lo stesso del §4. Ammettendo anche le rotazioni si ottiene
+    il prodotto semidiretto del §5.4. Passare dal taglio seguito
+    dall'intercalamento alla distribuzione seguita dalla raccolta
+    equivale a prendere i generatori inversi, a meno di rinominare
+    la permutazione dei mazzetti. Il gruppo generato resta invariato.
+    Per le generalizzazioni e la classificazione dei gruppi di mescolamento
+    si vedano \cite{amarra,xia}. Nel problema qui posto si dispone
+    invece delle sole somme di fibra. La distinzione fra un singolo
+    scambio e una trasposizione locale nella Proposizione~\ref{prop:min}
+    mostra esattamente quando questi dati cessano di bastare.
 
 	Nel modello digitale considerato, la separabilità conduce alla formula
 	\[
@@ -1649,7 +1758,7 @@ la conclusione nel modello digitale.
 	al candidato separabile \(f\), mentre il comune multinsieme dei valori
 	fissa \(\|\pi\|=\|f\|\). L'identità pitagorica impone allora \(\pi=f\).
 
-	La struttura \(S_b^m\) e il principio generale di unicità hanno dunque
+	La struttura \(\mathfrak{S}_b^m\) e il principio generale di unicità hanno dunque
 	precedenti. La presente trattazione ne sviluppa una formulazione digitale
 	esplicita, collegando le somme di fibra, le costanti \(C_i\), il recupero
 	delle componenti locali e il controllo di riconoscimento al procedimento
@@ -1675,11 +1784,11 @@ la conclusione nel modello digitale.
 	inoltre distinguere la permutazione fisica del mazzo dalla contrazione
 	delle possibilità relative alla carta scelta.
 
-	La sufficienza delle statistiche di fibra non ne dimostra la minimalità
-	né la stabilità rispetto a dati perturbati. Lo studio di questi aspetti,
-	di altre famiglie di partizioni e di ulteriori classi riconoscibili
-	mediante dati aggregati costituisce uno sviluppo successivo della
-	trattazione.
+	La minimalità dimostrata riguarda le singole somme di fibra. Se si
+    ammettono altre misure, occorre precisarne il costo e la precisione.
+    Le soglie del §6 riguardano errori assoluti uniformemente limitati.
+    Restano da studiare la perdita di osservazioni in presenza di rumore
+    e il riconoscimento rispetto ad altre famiglie di partizioni.
 
 \appendix
 
@@ -1767,7 +1876,7 @@ la conclusione nel modello digitale.
 	=
 	jc+\left\lfloor\frac{x}{i}\right\rfloor.
 	\]
-	Questa non è una singola permutazione fisica del mazzo: per ogni posizione
+	Per \(i\ge2\) questa non è una singola permutazione fisica del mazzo: per ogni posizione
 	ipotetica seleziona il ramo corrispondente alla colonna che verrebbe indicata,
 	e soddisfa
 	\[
@@ -1815,6 +1924,7 @@ la conclusione nel modello digitale.
 	della struttura digitalmente separabile sviluppata nel corpo dell'articolo.
 
 	\begin{thebibliography}{99}
+        \raggedright
 
 		\bibitem{bolker}
 		E.~D. Bolker,
@@ -1878,4 +1988,33 @@ la conclusione nel modello digitale.
 		Discrete Mathematics \textbf{91} (1991), no.~2, 149--159.
 		\href{https://doi.org/10.1016/0012-365X(91)90106-C}{doi:10.1016/0012-365X(91)90106-C}.
 
-	\end{thebibliography}
+	\bibitem{medvedoff}
+    S. Medvedoff e K. Morrison, \emph{Groups of Perfect Shuffles},
+    Mathematics Magazine \textbf{60} (1987), n.~1, 3--14.
+    \href{https://doi.org/10.1080/0025570X.1987.11977269}{doi:10.1080/0025570X.1987.11977269}.
+
+    \bibitem{amarra}
+    C. Amarra, L. Morgan e C.~E. Praeger, \emph{Generalised shuffle groups},
+    \href{https://arxiv.org/abs/1908.05128}{arXiv:1908.05128} (2019).
+
+    \bibitem{xia}
+    B. Xia, J. Zhang, Z. Zhang e W. Zhu,
+    \emph{A complete classification of shuffle groups},
+    Forum of Mathematics, Sigma \textbf{12} (2024), e104, 1--16.
+    \href{https://doi.org/10.1017/fms.2024.121}{doi:10.1017/fms.2024.121}.
+
+    \bibitem{vallejo}
+    E. Vallejo, \emph{Uniqueness and Additivity for \(n\)-Dimensional Binary
+    Matrices with Respect to Their 1-Marginals}, in G.~T. Herman e A. Kuba
+    (a cura di), \emph{Advances in Discrete Tomography and Its Applications},
+    Birkhäuser, Boston, 2007, 83--110.
+    \href{https://doi.org/10.1007/978-0-8176-4543-4}{Volume}.
+
+    \bibitem{avella}
+    D. Avella-Alaminos ed E. Vallejo,
+    \emph{Kronecker products and the RSK correspondence},
+    Discrete Mathematics \textbf{312} (2012), n.~8, 1476--1486.
+    \href{https://doi.org/10.1016/j.disc.2012.01.006}{doi:10.1016/j.disc.2012.01.006}.
+    Per la numerazione dei risultati si segue la versione
+    \href{https://arxiv.org/abs/1003.4482}{arXiv:1003.4482}.
+    \end{thebibliography}
