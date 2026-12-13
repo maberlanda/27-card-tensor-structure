@@ -538,6 +538,71 @@
 	L'immagine contiene \(6^3=216\) permutazioni, una sottoclasse fortemente
 	vincolata dei \(27!\) elementi di \(\mathfrak{S}_{27}\).
 
+	Per estrarre i fattori locali dalla matrice globale, associamo a ogni
+	partizione \(\mathcal F_i\) la matrice di incidenza
+	\[
+	U_i\in\{0,1\}^{b^m\times b},
+	\qquad (U_i)_{x,t}=\mathbf 1_{F_{i,t}}(x).
+	\]
+	Nella riga \(x\) il solo elemento non nullo è nella colonna \(d_i(x)\).
+	Le colonne sono i vettori indicatori di fibre disgiunte, ciascuna
+	di cardinalità \(b^{m-1}\). Pertanto \(U_i^{\mathsf T}U_i=b^{m-1}I_b\).
+	Per ogni permutazione \(\pi\in\mathfrak{S}_{b^m}\) definiamo la
+	matrice di trasporto al livello \(i\) ponendo
+	\[
+	T_i(\pi)=\frac{1}{b^{m-1}}U_i^{\mathsf T}P_\pi U_i.
+	\]
+
+	\begin{corollary}[Ricostruzione dei fattori locali mediante matrici di incidenza]
+	\label{cor:incidenza-fibre}
+		Per ogni livello \(i\), la matrice \(T_i(\pi)\) è bistocastica e ha entrate
+		\[
+		(T_i(\pi))_{u,t}
+		=\frac{|F_{i,u}\cap\pi(F_{i,t})|}{b^{m-1}},
+		\qquad u,t\in\Db.
+		\]
+		La permutazione \(\pi\) è digitalmente separabile se e solo se tutte
+		le \(T_i(\pi)\) sono matrici di permutazione. In tal caso
+		\[
+		P_\pi U_i=U_iQ_i,\qquad Q_i=T_i(\pi)=P_{\rho_i},
+		\qquad P_\pi=T_{m-1}(\pi)\otimes\cdots\otimes T_0(\pi).
+		\]
+	\end{corollary}
+
+	\begin{proof}
+		Poiché \(P_\pi e_x=e_{\pi(x)}\), la colonna \(t\) di \(P_\pi U_i\)
+		è il vettore indicatore di \(\pi(F_{i,t})\). Il prodotto scalare
+		con la colonna \(u\) di \(U_i\) conta gli elementi dell'intersezione
+		con \(F_{i,u}\). Le immagini delle fibre formano a loro volta una
+		partizione in blocchi di cardinalità \(b^{m-1}\). Questa è dunque
+		la somma di ogni riga e di ogni colonna della matrice dei conteggi.
+		Dividendo per \(b^{m-1}\) si ottiene una matrice a entrate non negative
+		con tutte le somme di riga e di colonna uguali a uno.
+
+		La colonna \(t\) di \(T_i(\pi)\) coincide con \(e_u\) se e solo se
+		\(\pi(F_{i,t})=F_{i,u}\), per l'uguaglianza delle cardinalità.
+		Quindi \(T_i(\pi)\) è una matrice di permutazione se e solo se
+		\(\pi\) permuta le fibre di \(\mathcal F_i\). Il criterio segue dal
+		Teorema~\ref{thm:caratterizzazione-separabile}.
+
+		Nel caso separabile, \(\pi(F_{i,t})=F_{i,\rho_i(t)}\) dà,
+		colonna per colonna, \(P_\pi U_i=U_iQ_i\). Ne segue
+		\[
+		U_i^{\mathsf T}P_\pi U_i=U_i^{\mathsf T}U_iQ_i=b^{m-1}Q_i,
+		\]
+		da cui si ricavano i fattori nell'ordine tensoriale fissato.
+	\end{proof}
+
+	Se l'immagine di una fibra incontra più fibre dello stesso livello,
+	le entrate positive della colonna corrispondente sono strettamente
+	comprese fra zero e uno e indicano le frazioni che raggiungono
+	ciascuna di queste fibre. Poiché i blocchi hanno tutti
+	la stessa cardinalità, \(T_i(\pi)\) coincide con la matrice quoziente
+	ottenuta calcolando in ogni blocco di \(P_\pi\) la media delle somme
+	di riga. Brouwer e Haemers presentano questa costruzione per matrici
+	simmetriche \cite[sezione~2.3]{brouwer-haemers}. Il conteggio precedente
+	vale anche quando \(P_\pi\) non è simmetrica.
+
 	
 \section{Rovesciamenti e forma fondamentale dello stadio}
 
@@ -1062,12 +1127,19 @@
 	\end{remark}
 
 \section{Ricostruzione da statistiche aggregate sulle fibre}
+	\label{sec:statistiche-fibre}
 
-	La caratterizzazione precedente ricostruisce le componenti locali leggendo le
-	cifre delle immagini. Qui consideriamo invece le somme di fibra come una
-	rappresentazione aggregata della permutazione. La progressione è dalla
-	formula per gli elementi separabili alla ricostruzione entro quella classe,
-	fino al riconoscimento fra tutte le permutazioni di \(X=\{0,\dots,b^m-1\}\).
+	Il Corollario~\ref{cor:incidenza-fibre} utilizza i conteggi delle immagini
+	di ciascuna fibra nelle fibre di arrivo dello stesso livello. Consideriamo
+	ora, per ogni fibra, la sola somma delle immagini. Nel caso delle
+	ventisette carte, se si considerano tutte le permutazioni del mazzo,
+	nessuna delle due famiglie di dati determina l'altra.
+
+	Il Teorema~\ref{thm:criterio-fibra} mostra tuttavia che, per ogni
+	\(b,m\ge 2\), le somme di fibra di una permutazione digitalmente
+	separabile la identificano univocamente fra tutte le permutazioni
+	di \(X=\{0,\dots,b^m-1\}\). La compatibilità delle somme con un
+	esito separabile basta quindi a certificare la separabilità.
 
 	La ricostruzione di matrici di permutazione da dati aggregati compare anche
 	nello studio degli X-rays, definiti mediante somme antidiagonali
@@ -1354,7 +1426,22 @@ la conclusione nel modello digitale.
     non definiscono una permutazione locale.
     \end{example}
 
-    \subsection{Quante somme occorre conservare?}
+	\paragraph*{Incomparabilità nel caso delle ventisette carte.}
+	Indichiamo ciascuna delle seguenti permutazioni con la lista
+	delle immagini di \(0,1,2,3,4\), lasciando fisse le posizioni da \(5\)
+	a \(26\). Le liste \((4,1,2,3,0)\) e \((0,3,2,1,4)\) danno le stesse
+	matrici di trasporto a tutti i livelli. Entrambi gli scambi interessano
+	le cifre \(0\) e \(1\) ai livelli \(0\) e \(1\) e lasciano invariata
+	la cifra di livello \(2\). Su \(F_{0,0}\) le somme valgono però
+	\(112\) e \(106\), rispettivamente.
+
+	Viceversa, le liste \((0,1,4,3,2)\) e \((1,0,4,2,3)\) danno le stesse
+	nove somme. Sottraendo la prima lista dalla seconda si ottengono
+	le differenze \((1,-1,0,-1,1)\), che si compensano su ogni fibra.
+	Se \(\pi\) e \(\sigma\) denotano le due permutazioni in quest'ordine,
+	si ha però \((T_0(\pi))_{0,0}=1\) e \((T_0(\sigma))_{0,0}=7/9\).
+
+	\subsection{Quante somme occorre conservare?}
 
     Nel problema di riconoscimento si deve stabilire se la permutazione
     sia digitalmente separabile. Nel problema di ricostruzione, sapendo
@@ -1412,8 +1499,8 @@ la conclusione nel modello digitale.
     Per due esiti separabili distinti \(\pi,\sigma\), a qualche livello \(i\) le
     permutazioni locali differiscono su almeno due cifre. Almeno una è
     osservata e le somme corrispondenti distano almeno
-    \(b^{m-1+i}\). Il minimo di \(\|s_I(\pi)-s_I(\sigma)\|_\infty\) è proprio
-    \(b^{m-1}\), raggiunta dall'identità e dalla trasposizione locale
+    \(b^{m-1+i}\). Il minimo di \(\|s_I(\pi)-s_I(\sigma)\|_\infty\) è
+    \(b^{m-1}\) e si raggiunge per l'identità e la trasposizione locale
     \((0\,1)\) al livello zero. Sotto la prima soglia si arrotonda
     \((y_{i,t}-C_i)/b^{m-1+i}\) all'intero più vicino e si completa
     ciascuna lista con l'eventuale cifra mancante.
@@ -1447,24 +1534,12 @@ la conclusione nel modello digitale.
 
 \section{Il caso delle ventisette carte}
 
-	Per \(b=m=3\), le posizioni sono numerate da \(0\) a \(26\) e ogni posizione
-	ha la forma
+	Per \(b=m=3\) ogni posizione da \(0\) a \(26\) si scrive
+	\(x=(a_2a_1a_0)_3\). Ogni fibra contiene nove posizioni e per gli
+	esiti separabili si ha
 	\[
-	x=(a_2a_1a_0)_3.
-	\]
-	Le fibre digitali contengono nove posizioni. La formula generale diventa
-	\[
-	\Sigma_{i,t}(\pi)
-	=
-	C_i+3^{2+i}\rho_i(t),
-	\]
-	con
-	\[
-	C_0=108,
-	\qquad
-	C_1=90,
-	\qquad
-	C_2=36.
+	\Sigma_{i,t}(\pi)=C_i+3^{2+i}\rho_i(t),
+	\qquad (C_0,C_1,C_2)=(108,90,36).
 	\]
 	I valori possibili sono
 	\[
@@ -1478,19 +1553,17 @@ la conclusione nel modello digitale.
 		\bottomrule
 	\end{array}
 	\]
-	Le differenze consecutive sono \(9\), \(27\) e \(81\), in accordo con i
-	coefficienti \(3^{2+i}\).
+	Le differenze consecutive nelle tre righe sono \(9\), \(27\) e \(81\).
+	Ogni riga ha somma \(351\), quindi bastano sei somme, due per livello.
+	In ogni riga si può omettere una qualunque delle tre somme, per un
+	totale di \(3^3=27\) sottofamiglie minime.
 
-	Nel caso delle ventisette carte bastano sei somme. Le sottofamiglie
-    minime sono \(3^3=27\), poiché in ogni riga si sceglie quale somma omettere.
-    Il totale di ogni riga è \(351\). Se sappiamo che il mazzo è un esito
-    del gioco, la distanza minima fra due vettori di somme è \(9\).
-    Possiamo perciò correggere errori interi di ampiezza fino a \(4\)
-    per somma. Se invece vogliamo stabilire se il mazzo possa provenire
-    dal gioco, basta un errore unitario a rendere incerta la risposta.
-    Ad esempio, omettendo la somma relativa a \(t=1\) al livello zero,
-    lo scambio delle sole carte \(0\) e \(1\) nell'identità cambia
-    un unico dato conservato, da \(108\) a \(109\).
+	Se la separabilità è nota, la distanza minima \(9\) fra i vettori
+	delle somme permette di correggere errori interi fino a \(4\) per somma.
+	Per il riconoscimento basta un errore unitario a rendere incerta la
+	risposta. Se al livello zero si omette la somma per \(t=1\), lo scambio
+	delle sole carte \(0\) e \(1\) nell'identità cambia un unico dato
+	conservato, da \(108\) a \(109\).
 
     \begin{example}[Ricostruzione di un codice]
         \begin{samepage}
@@ -1510,7 +1583,6 @@ la conclusione nel modello digitale.
 			\bottomrule
 		\end{array}
 		\]
-		\end{samepage}
         La formula di ricostruzione restituisce, per il livello \(0\),
 		\[
 		(\rho_0(0),\rho_0(1),\rho_0(2))
@@ -1529,8 +1601,16 @@ la conclusione nel modello digitale.
 		\qquad
 		(\rho_2(0),\rho_2(1),\rho_2(2))=(1,0,2).
 		\]
-		Le tre permutazioni locali effettive vengono quindi ricostruite
-		integralmente dai nove dati aggregati.
+		Dalla matrice globale \(P_\pi\) si ricava lo stesso fattore di livello zero
+		(Corollario~\ref{cor:incidenza-fibre}).
+		\[
+		T_0(\pi)=\frac19 U_0^{\mathsf T}P_\pi U_0
+		=\frac19\begin{pmatrix}0&0&9\\9&0&0\\0&9&0\end{pmatrix}
+		=P_{\rho_0}.
+		\]
+		Gli elementi non nulli delle tre colonne occupano, nell'ordine,
+		le righe \(1,2,0\).
+		\end{samepage}
 	\end{example}
 
 	Nel caso \(b=m=3\), ponendo
@@ -1772,8 +1852,9 @@ la conclusione nel modello digitale.
     gli stadi ordinari senza rovesciamento. Invertire i generatori
     lascia invariato il gruppo generato, il prodotto semidiretto del \S\,5.4.
     Per le generalizzazioni e la classificazione dei gruppi di mescolamento
-    si vedano \cite{amarra,xia}. Nel problema qui posto si dispone
-    invece delle sole somme di fibra. La distinzione fra un singolo
+    si vedano \cite{amarra,xia}. Nel problema inverso del
+    \S\,\ref{sec:statistiche-fibre} si dispone delle sole somme di fibra.
+    La distinzione fra un singolo
     scambio e una trasposizione locale nella Proposizione~\ref{prop:min}
     mostra esattamente quando questi dati cessano di bastare.
 
@@ -2062,4 +2143,9 @@ la conclusione nel modello digitale.
     \href{https://doi.org/10.1016/j.disc.2012.01.006}{doi:10.1016/j.disc.2012.01.006}.
     Per la numerazione dei risultati si segue la versione
     \href{https://arxiv.org/abs/1003.4482}{arXiv:1003.4482}.
+
+    \bibitem{brouwer-haemers}
+    A.~E. Brouwer e W.~H. Haemers, \emph{Spectra of Graphs},
+    Universitext, Springer, New York, 2012.
+    \href{https://doi.org/10.1007/978-1-4614-1939-6}{doi:10.1007/978-1-4614-1939-6}.
     \end{thebibliography}
