@@ -5,13 +5,13 @@ shuffled according to the rules below, six carefully chosen sums recover
 the entire arrangement. They can also detect any arrangement that the
 procedure cannot produce.
 
-[Read the paper in Italian (PDF)](paper/Articolo.pdf) · [LaTeX source](paper/Articolo.tex) · [Main text](paper/articolo_corpo.tex)
+[Read the paper in Italian (PDF, 29 pages)](paper/Articolo.pdf) · [LaTeX source](paper/Articolo.tex) · [Main text](paper/articolo_corpo.tex) · [Revision notes (Italian)](revisioni/REVISIONE_AB_2026-12-14.md)
 
 *Permutazioni digitalmente separabili nei giochi di carte su b<sup>m</sup> posizioni*
 
 *Prodotti di Kronecker e ricostruzione da fibre digitali*
 
-Maurizio Berlanda
+Maurizio Berlanda · [Citation details](CITATION.cff)
 
 ## Six sums for 27 cards
 
@@ -24,16 +24,47 @@ For each of the three digit positions, record the sum of the final
 positions of the cards in each of two groups. The third sum follows by
 subtraction from $0+1+\cdots+26=351$.
 
-The six recorded sums determine whether the deck is a possible outcome.
-If it is, they determine the final position of every card. No smaller
-selection of individual fiber sums works for every deck. Different
-sequences of moves can still produce that same arrangement.
+For example, the cards starting at positions 0, 3, 6, …, 24 form the
+fiber whose last digit is 0. In Example 7.1, their final positions sum
+to 117. The sum for last digit 1 is 126, so the sum for last digit 2 is
+$351-117-126=108$. Repeat this calculation for the other two digit
+positions to recover all nine sums from six observations.
+
+## What can the observations tell us?
+
+**Reconstruction** assumes the rules were followed and asks where
+every card ended up. **Recognition** starts with an arbitrary
+arrangement and asks whether the procedure could have produced it.
+
+The table gives the minimum number of exact observations needed in the
+worst case (§6.1). Each row uses just one kind of observation.
+
+| Observations | Reconstruction | Recognition |
+| --- | ---: | ---: |
+| Fiber sums, 27 cards | **6** | **6** |
+| Final positions of individual cards, 27 cards | **2** | **26** |
+| Fiber sums, $N=b^m$ cards | $m(b-1)$ | $m(b-1)$ |
+| Final positions of individual cards, $N=b^m$ cards | $b-1$ | $N-1$ |
+
+Why do two cards suffice for reconstruction? After a complete cycle,
+each digit position has its own permutation of 0, 1 and 2. The initial
+positions 0 and 13 are written as 000 and 111 in base three. Their final positions
+reveal how each digit position maps 0 and 1. The image of 2 is then
+forced. For recognition, even 25 individual observations can leave an
+ambiguity: swapping the two unseen cards in an otherwise unchanged deck
+produces an impossible outcome without changing any observed position.
+
+Choosing the next observation based on earlier answers cannot lower
+any of these four worst-case minima for deterministic strategies.
+The moves of the game itself are fixed in advance. The table counts
+observations, not the work needed to compute a sum.
 
 ## From dealing to permutations
 
-For a deck of $N=b^m$ cards, each of $m$ stages deals cyclically into
-$b$ piles, preserving the order within each pile. The collection order
-and any whole-deck reversal before dealing are fixed in advance.
+For a deck of $N=b^m$ cards with integers $b,m\ge 2$, each of $m$ stages
+deals cyclically into $b$ piles, preserving the order within each pile.
+The collection order and any whole-deck reversal before dealing are
+fixed in advance.
 
 A stage rotates the digit positions. After a full cycle, each output
 digit depends only on the corresponding input digit. These **digitally
@@ -43,16 +74,33 @@ $b \times b$ permutation matrices in the prescribed order.
 
 For 27 cards, there are 216 distinct outcomes. Allowing an optional
 reversal at each stage gives 1,728 procedures, eight per outcome.
+The final arrangement therefore determines the local permutations
+but does not reveal the full sequence of moves.
 
-## Recognition and reconstruction
+## Recovering the local permutations
+
+Given the full permutation matrix, Corollary 4.4 uses fiber incidence
+matrices to count how many cards from each fiber reach each destination
+fiber at the same digit position. Dividing by the fiber size gives a
+transport matrix. The arrangement is digitally separable exactly when
+every transport matrix is a permutation matrix. These matrices are then
+the local Kronecker factors.
 
 Theorem 6.4 shows that no other permutation can reproduce the fiber
-sums of a separable permutation. Proposition 6.9 gives the exact
-requirement for both recognition and reconstruction. At least $b-1$
-sums must be retained at each of the $m$ digit positions.
+sums of a separable permutation. By Proposition 6.9, a fixed selection
+of sums suffices for either task exactly when it contains at least
+$b-1$ sums at each of the $m$ digit positions.
 
-Theorem 6.10 gives sharp guarantees when each retained sum has an
-unknown real error of absolute value at most $\delta$.
+The sums also uniquely identify the arrangement if the game stops
+before the cycle ends. After at least one but fewer than $m$ stages,
+the remaining rotation moves digits between positions, so the
+arrangement fails the test for a completed cycle.
+
+## How much error can the sums tolerate?
+
+For a fixed selection satisfying Proposition 6.9, Theorem 6.10 gives
+sharp guarantees when each retained sum has an unknown real error
+of absolute value at most $\delta$.
 
 | Question | Guaranteed exactly when | For 27 cards |
 | --- | --- | --- |
@@ -64,22 +112,18 @@ error of up to four in each of the six sums still allows exact recovery.
 When testing an arbitrary deck, a change of one in a single retained
 sum can make an impossible arrangement look valid.
 
-The paper also studies independent local controls, permutation orders,
-fixed points and conjugacy classes. The appendix explains why the
+## Further results
+
+The paper also studies independent local controls, permutation orders
+and fixed points. For 27 cards, the 27 conjugacy classes within the
+digitally separable group give just seven cycle types in the full
+symmetric group (§8). The appendix explains why the
 classical 21-card trick can narrow down the position of a selected card
 even though each physical shuffle is reversible.
 
 ## Companion software
 
-The structures discussed in the paper can also be explored computationally with:
-
-**27-Card Trick Explorer**
-
-https://github.com/maberlanda/27-card-trick-explorer
-
-## Author
-
-Maurizio Berlanda
+Explore the permutations with the [27-Card Trick Explorer](https://github.com/maberlanda/27-card-trick-explorer).
 
 ## Copyright and licensing
 
