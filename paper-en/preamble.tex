@@ -1,0 +1,42 @@
+% Preamble of the English edition (paper-en).
+% Derived from paper/Articolo.tex. The document class and its options,
+% \documentclass[11pt,a4paper]{article}, belong to the future main file,
+% which loads this preamble and then the English metadata and body.
+% Compile from inside paper-en/, as the Italian edition is compiled from paper/.
+
+% Language: American English (consistent with "fiber" in the README).
+\usepackage[american]{babel}
+
+% Fonts and encoding, as in the Italian edition.
+% Under XeLaTeX the T1 encoding maps some non-ASCII characters to
+% unexpected glyphs (e.g. a literal sharp s prints as "SS"); write such
+% characters with TeX commands, as in Gie{\ss}en.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{iftex}
+\ifPDFTeX
+\usepackage[utf8]{inputenc}
+\fi
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=3cm}
+
+% Numbered environments: one shared counter, numbered within sections.
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+% Mathematical macros (loaded once).
+\input{commands.tex}

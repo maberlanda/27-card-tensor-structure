@@ -1,17 +1,29 @@
 # 27-card tensor structure
 
-**Can six sums tell us where all 27 cards ended up?** If the deck was
-shuffled according to the rules below, six carefully chosen sums recover
+**Can six sums tell us where all 27 cards ended up?** If the cards were
+dealt and collected according to the rules below, six carefully chosen sums recover
 the entire arrangement. They can also detect any arrangement that the
 procedure cannot produce.
 
-[Read the paper in Italian (PDF, 29 pages)](paper/Articolo.pdf) · [LaTeX source](paper/Articolo.tex) · [Main text](paper/articolo_corpo.tex) · [Revision notes (Italian)](revisioni/REVISIONE_AB_2026-12-14.md)
+## Read the paper
 
-*Permutazioni digitalmente separabili nei giochi di carte su b<sup>m</sup> posizioni*
+| Edition | PDF | LaTeX source | Main text |
+| --- | --- | --- | --- |
+| English translation | [Read in English · 29 pages](paper-en/Paper.pdf) | [Paper.tex](paper-en/Paper.tex) | [body.tex](paper-en/body.tex) |
+| Originale italiano | [Leggi in italiano · 29 pagine](paper/Articolo.pdf) | [Articolo.tex](paper/Articolo.tex) | [articolo_corpo.tex](paper/articolo_corpo.tex) |
 
+**Maurizio Berlanda (2026)**
+
+*Digitally Separable Permutations in Card Games on b<sup>m</sup> Positions*<br>
+*Kronecker Products and Reconstruction from Digital Fibers*
+
+*Permutazioni digitalmente separabili nei giochi di carte su b<sup>m</sup> posizioni*<br>
 *Prodotti di Kronecker e ricostruzione da fibre digitali*
 
-Maurizio Berlanda · [Citation details](CITATION.cff)
+Both editions use the same section and theorem numbers. The English PDF
+links to the [Italian version used for the translation](https://github.com/maberlanda/27-card-tensor-structure/blob/53dc55d7691a871eadc31726f5dc8d3eb3edce1c/paper/Articolo.pdf).
+
+[Citation details](CITATION.cff) · [Revision notes in Italian](revisioni/REVISIONE_AB_2026-12-14.md)
 
 ## Six sums for 27 cards
 
@@ -119,7 +131,17 @@ and fixed points. For 27 cards, the 27 conjugacy classes within the
 digitally separable group give just seven cycle types in the full
 symmetric group (§8). The appendix explains why the
 classical 21-card trick can narrow down the position of a selected card
-even though each physical shuffle is reversible.
+even though each physical step is reversible.
+
+## Building the PDFs
+
+Each edition is self-contained. Run XeLaTeX from the corresponding
+directory until the cross-references stabilize, usually in two or three passes.
+
+| Directory | Command |
+| --- | --- |
+| [paper-en/](paper-en/) | `xelatex Paper.tex` |
+| [paper/](paper/) | `xelatex Articolo.tex` |
 
 ## Companion software
 
