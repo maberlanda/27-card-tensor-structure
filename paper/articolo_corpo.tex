@@ -1,36 +1,26 @@
 	\begin{abstract}
-		Si studiano procedure non adattive su \(N=b^m\) posizioni, con
-		\(b,m\ge2\). Ogni stadio di distribuzione ciclica in \(b\) mazzetti
-		e raccolta si rappresenta mediante una rotazione dei fattori tensoriali
-		seguita da un'azione locale. Dopo \(m\) stadi si ottengono esattamente
-		le \((b!)^m\) permutazioni digitalmente separabili, che agiscono
-		indipendentemente sulle cifre in base \(b\). Fissato l'ordine dei
-		fattori, la loro fattorizzazione di Kronecker in matrici di
-		permutazione \(b\times b\) è unica. Le matrici di incidenza delle
-		fibre digitali permettono di ricavare i fattori locali dalla matrice
-		globale di un esito separabile.
+Si studiano procedure non adattive di distribuzione ciclica e raccolta su \(N=b^m\) posizioni, con
+\(b,m\ge2\). Dopo \(m\) stadi gli esiti sono le \((b!)^m\) permutazioni che agiscono
+indipendentemente sulle cifre in base \(b\). Fissato l'ordine dei fattori, le rispettive matrici
+ammettono una fattorizzazione unica in prodotti di Kronecker di matrici di permutazione di ordine
+\(b\).
 
-		Le sole somme delle immagini sulle fibre consentono sia di riconoscere
-		la separabilità fra tutte le permutazioni delle \(N\) posizioni
-		sia di ricostruire i fattori locali quando la separabilità è nota.
-		In entrambi i problemi, una sottofamiglia fissata delle \(mb\) singole
-		somme è sufficiente se e solo se comprende almeno \(b-1\) somme per
-		livello. Il minimo è quindi \(m(b-1)\). Se si osservano invece
-		le immagini di singole posizioni, il minimo è \(b-1\) per la
-		ricostruzione e \(N-1\) per il riconoscimento. Con dati esatti,
-		anche se una strategia deterministica sceglie le osservazioni in
-		modo adattivo, i quattro minimi restano invariati nel caso peggiore.
+Consideriamo le somme delle immagini delle posizioni con una data cifra in comune. L'inversione
+delle somme e un principio di unicità additiva permettono di riconoscere gli esiti del gioco fra
+tutte le permutazioni. Per il riconoscimento e per la ricostruzione sotto promessa una selezione di
+somme è sufficiente se e solo se comprende almeno \(b-1\) somme per livello. Con immagini puntuali
+i minimi sono rispettivamente \(N-1\) e \(b-1\). L'adattività deterministica non riduce questi
+costi nel caso peggiore con dati esatti.
 
-		Per le sottofamiglie fissate di somme che soddisfano la condizione
-		precedente, si considerano errori reali di valore assoluto al più
-		\(\delta\) su ciascuna somma osservata. Le soglie ottimali sono
-		\(\delta<1/2\) per il riconoscimento e \(\delta<b^{m-1}/2\) per
-		la ricostruzione quando la separabilità è nota.
+Per ogni selezione ammissibile di somme e per errori reali di modulo al più \(\delta\) su ciascuna
+risposta, le soglie ottimali sono \(\delta<1/2\) per riconoscere e \(\delta<b^{m-1}/2\) per
+ricostruire sotto promessa. Si determinano inoltre le condizioni di riconoscimento con limiti
+diversi per livello e si ottengono stime di stabilità quadratica con costanti uniformi
+ottimali.
 
-		I rovesciamenti globali e un'estensione algebrica con controlli locali
-		indipendenti conservano la classe degli esiti e introducono molteplicità
-		uniformi. Il caso \(27=3^3\) illustra i risultati. Un'appendice esamina
-		le distribuzioni rettangolari e la dinamica informativa delle ventuno carte.
+I rovesciamenti globali e i controlli locali indipendenti del modello esteso modificano le
+molteplicità di realizzazione conservando gli esiti. Il caso delle ventisette carte illustra i
+risultati.
 	\end{abstract}
 
 	\section{Introduzione}
@@ -63,7 +53,7 @@
 	\cite[Lemma~4]{diaconis-graham-kantor} descrivono esplicitamente, su
 	\(2^m\) carte, un gruppo generato dai perfect shuffles isomorfo a
 	\((C_2)^m\rtimes C_m\). Per una base arbitraria, Medvedoff e Morrison
-	\cite[Teorema~2]{medvedoff} descrivono il gruppo generato dai mescolamenti
+	\cite[Teorema~2, pp.~5 e 7--9 della copia consultata]{medvedoff} descrivono il gruppo generato dai mescolamenti
 	perfetti su \(b^m\) carte come prodotto semidiretto di \(\mathfrak{S}_b^m\)
 	per il gruppo ciclico \(C_m\) che permuta i fattori. Il ciclo completo
 	studiato qui realizza il solo sottogruppo di base \(\mathfrak{S}_b^m\).
@@ -125,17 +115,20 @@
 	consentono inoltre di ricostruire tali fattori e forniscono un criterio di
 	riconoscimento che non presuppone la separabilità della permutazione assegnata.
 
-	Il quadro algebrico dei \S\S\,\ref{sec:modello}--\ref{sec:rovesciamenti}
-	serve a formulare il problema inverso. Il principio di unicità
-	alla base del Teorema~\ref{thm:criterio-fibra} è un caso particolare
-	del risultato di Kemperman \cite[Lemma~2.14]{kemperman}.
-	Il \S\,\ref{sec:statistiche-fibre} ricava la formula delle somme di fibra,
-	ne esplicita l'inversione e mostra che le somme di un esito separabile
-	lo identificano fra tutte le permutazioni delle \(b^m\) posizioni.
-	La Proposizione~\ref{prop:min} precisa quante somme occorrono.
-    Il Teorema~\ref{thm:noise} mostra che conoscere in anticipo la
-    separabilità permette di ricostruire il codice anche in presenza di
-    errori che renderebbero incerto il riconoscimento.
+I \S\S\,\ref{sec:modello}--\ref{sec:rovesciamenti} descrivono gli esiti mediante rotazioni dei
+fattori e azioni locali. Il \S\,\ref{sec:statistiche-fibre} affronta due compiti. Nel primo si sa
+che la permutazione appartiene al gruppo degli esiti e se ne cercano i fattori. Nel secondo si deve
+stabilire l'appartenenza a partire dalle sole letture. L'identificazione sotto promessa si collega
+alla teoria delle basi \cite{bailey,copeland}. L'unicità necessaria per il riconoscimento discende
+dal Lemma 2.14 di Kemperman \cite{kemperman}. La formula delle somme consente di costruire e
+verificare il candidato.
+
+La Proposizione~\ref{prop:min} caratterizza le selezioni sufficienti. La
+Proposizione~\ref{prop:costi} confronta le somme e le immagini puntuali. Distinguiamo la scelta
+adattiva delle letture dalla procedura di gioco, che resta prefissata. I
+Teoremi~\ref{thm:noise}--\ref{thm:livelli} determinano la precisione necessaria per garantire la
+risposta. Il Teorema~\ref{thm:stabilita} stima invece la distanza quadratica fra esiti a partire
+dagli scarti delle somme.
 
     La distinzione fra i due problemi emerge anche dal confronto con le
     immagini di singole posizioni. Per le ventisette carte, due immagini
@@ -305,6 +298,8 @@
 	La rotazione porta la cifra da elaborare nel primo fattore; la raccolta
 	applica poi \(S_h\) a quel fattore. La separazione delle azioni locali emerge
 	soltanto dopo il ciclo completo.
+Per lo scambio dei fattori e la coniugazione dei prodotti si veda \cite[\S~3, Proposizione~3.1 e
+Teorema~3.12 della versione arXiv]{dangeli-donno}.
 
 	\begin{theorem}[Chiusura tensoriale del ciclo]\label{thm:chiusura}
 		Con le convenzioni precedenti,
@@ -617,6 +612,9 @@
 	di riga. Brouwer e Haemers presentano questa costruzione per matrici
 	simmetriche \cite[sezione~2.3]{brouwer-haemers}. Il conteggio precedente
 	vale anche quando \(P_\pi\) non è simmetrica.
+Le medie si ottengono dividendo i conteggi di trasporto per la cardinalità della fibra. Le somme
+delle immagini studiate nel \S\,\ref{sec:statistiche-fibre} misurano invece le posizioni di
+arrivo.
 
 	
 \section{Rovesciamenti e forma fondamentale dello stadio}\label{sec:rovesciamenti}
@@ -1347,18 +1345,25 @@
 		Poiché \(\pi\) e \(f\) permutano lo stesso insieme
 		\(\{0,\dots,b^m-1\}\),
 		\[
-		\sum_x\pi(x)^2=\sum_x f(x)^2.
+		\sum_x\pi(x)^2=\sum_x f(x)^2= \sum_{v=0}^{b^m-1}v^2.
 		\]
 		Pertanto
 		\[
 		\sum_x\bigl(\pi(x)-f(x)\bigr)^2=0,
 		\]
 		da cui \(\pi=f\).
+La formulazione in termini di unicità implica il test sulle liste grazie a
+\ref{thm:statistiche-fibra}. Liste valide definiscono infatti un esito separabile con le somme
+assegnate. Viceversa, se le somme coincidono con quelle di un esito separabile, le liste ne
+restituiscono i fattori e la formula di ricostruzione impone lo stesso esito.
 	\end{proof}
 
 \paragraph*{Unicità additiva e rappresentazione per altezze.}
-Il principio di unicità del Teorema~\ref{thm:criterio-fibra} può essere
-collegato al Lemma~2.14 di Kemperman \cite[p.~282]{kemperman}.
+L'unicità di un esito separabile fra tutte le permutazioni con le stesse somme si deduce dal Lemma
+2.14 di Kemperman \cite[p.~282]{kemperman}. Per ottenere il criterio operativo di
+\ref{thm:criterio-fibra} occorre inoltre riconoscere i profili ammissibili. La formula
+\ref{thm:statistiche-fibra} permette di costruire il candidato separabile quando ciascuna lista
+normalizzata è una permutazione.
 Poniamo \(N=b^m\) e identifichiamo le posizioni con gli indirizzi
 \(a=(a_{m-1},\ldots,a_0)\in\Db^m\). In questa rappresentazione leggiamo
 ogni permutazione \(g\) come funzione degli indirizzi, scrivendo \(g(a)\)
@@ -1379,8 +1384,8 @@ S_g
 \]
 Il marginale di conteggio relativo alla coordinata \(a_i\), nel valore
 \(u\), è \(\Sigma_{i,u}(g)\), ossia la somma dei valori di \(g\) sulla
-fibra \(F_{i,u}\). Il marginale dell'altezza, nel valore \(h\), è
-\(N-1-h\), poiché \(g\) permuta i valori \(0,\ldots,N-1\).
+fibra \(F_{i,u}\). Nella rappresentazione per altezze la biiettività di \(g\) fissa la marginale
+\(|\{a:g(a)>h\}|=N-1-h\) per ogni \(0\le h\le N-2\).
 
 Se
 \[
@@ -1404,6 +1409,14 @@ marginali, senza richiedere l'additività del concorrente. Se \(g\)
 e \(f\) hanno le stesse somme di fibra, coincidono i marginali delle
 prime \(m\) coordinate. Quello dell'altezza è già fissato dalla
 biiettività. Ne segue \(S_g=S_f\) e quindi \(g=f\).
+
+Il rapporto con la prova 2.15 di \cite{kemperman} è esplicito. Per ogni indirizzo \(a\) si ha
+\[
+\sum_{h=0}^{N-2}(f(a)-h-\tfrac12)(1_{S_f}-1_{S_\pi})(a,h)=\tfrac12(f(a)-\pi(a))^2.
+\]
+Le altezze fra i due valori contribuiscono i primi \(|f(a)-\pi(a)|\) seminteri positivi. Sommando
+sugli indirizzi, il membro sinistro si annulla per uguaglianza delle marginali. La prova quadratica
+si ottiene così sommando verticalmente il certificato additivo.
 
     \paragraph*{Una partita interrotta.}
     La dimostrazione quadratica del Teorema~\ref{thm:criterio-fibra}
@@ -1503,6 +1516,7 @@ biiettività. Ne segue \(S_g=S_f\) e quindi \(g=f\).
     Nel problema di riconoscimento si deve stabilire se la permutazione
     sia digitalmente separabile. Nel problema di ricostruzione, sapendo
     che lo è, se ne deve determinare il codice locale.
+Poniamo \(n=b^{m-1}\) e chiamiamo ammissibile una selezione che conserva almeno \(b-1\) somme a ogni livello.
 
     \begin{proposition}[Sottofamiglie minime]\label{prop:min}
     Una sottofamiglia fissata delle \(mb\) singole somme di fibra permette
@@ -1530,10 +1544,19 @@ biiettività. Ne segue \(S_g=S_f\) e quindi \(g=f\).
     riconoscimento.
     \end{proof}
 
-    \paragraph*{Confronto con le immagini puntuali.}
-    Supponiamo ora di poter osservare direttamente \(\pi(x)\) per singole
-    posizioni \(x\). La tabella riporta il numero minimo di osservazioni
-    esatte che garantisce la soluzione nel caso peggiore.
+\begingroup
+\renewcommand{\thetheorem}{\thesection.9a}
+\def\theHtheorem{\theHsection.9a}
+\begin{proposition}[Costo delle osservazioni esatte]\label{prop:costi}
+Per ciascuno dei due tipi di osservazione considerato separatamente, i minimi nel caso peggiore
+sono quelli della tabella seguente. I valori sono raggiunti da scelte fisse e restano necessari per
+strategie deterministiche adattive.
+\end{proposition}
+\endgroup
+\addtocounter{theorem}{-1}
+\begin{center}
+\refstepcounter{table}\label{tab:costi}
+Tabella~\thetable. Minimi nel caso peggiore con dati esatti.
     \[
     \begin{array}{lcc}
     \toprule
@@ -1544,6 +1567,8 @@ biiettività. Ne segue \(S_g=S_f\) e quindi \(g=f\).
     \bottomrule
     \end{array}
     \]
+\end{center}
+\begin{proof}
     La prima riga riguarda le sottofamiglie fissate della
     Proposizione~\ref{prop:min}. Nella seconda, se la separabilità è nota,
     basta osservare le immagini delle posizioni
@@ -1561,12 +1586,28 @@ biiettività. Ne segue \(S_g=S_f\) e quindi \(g=f\).
     diverso dall'identità muove almeno due cifre e quindi sposta almeno
     \(2b^{m-1}>2\) posizioni.
 
+Una base di un gruppo di permutazioni è un insieme di punti il cui stabilizzatore puntuale è
+banale. Conoscere le immagini di tali punti determina l'elemento del gruppo. Sotto promessa, una
+somma normalizzata mediante \ref{thm:statistiche-fibra} fornisce \(\rho_i(t)\), cioè l'immagine di
+\((i,t)\) nell'azione sull'unione disgiunta delle \(m\) copie di \(\Db\). Se si interrogano i
+simboli \(I_i\), lo stabilizzatore è isomorfo a \(\prod_i \mathfrak{S}_{b-|I_i|}\). Occorrono
+quindi \(b-1\) simboli per copia. Un'immagine puntuale in \(\Db^m\) interroga invece tutte le copie
+insieme. Le dimensioni minime delle basi sono rispettivamente la somma e il massimo delle
+dimensioni locali \cite[esempio~2.2, \S~2.3 e Proposizione~2.11 della copia degli autori]{bailey}.
+L'uguaglianza fra costo classico adattivo di identificazione e dimensione minima di una base è
+discussa in \cite[\S~4]{copeland}. Per il riconoscimento l'incognita può essere esterna al gruppo e
+serve l'argomento degli scambi.
+
     Nessuno dei quattro minimi della tabella diminuisce se le osservazioni
     vengono scelte in modo adattivo. Precisiamo il modello. I dati sono
     esatti. A ogni passo una strategia deterministica sceglie, in base ai
     valori già ricevuti, una singola somma di fibra oppure, nell'altro
-    modello, una singola immagine puntuale. Non sono ammesse misure miste
-    né combinazioni lineari arbitrarie. La strategia deve fornire la
+modello, una singola immagine puntuale. Nella tabella ciascuna strategia usa un solo tipo di dato.
+La scelta mista è esaminata nel Corollario~\ref{cor:miste}. Non si contano combinazioni lineari
+arbitrarie come singole risposte. Infatti, numerate le somme \(s_0,\ldots,s_{q-1}\) e scelto un
+intero \(L>N(N-1)/2\), il solo intero \(\sum_{j=0}^{q-1}L^j s_j\) le codifica tutte. Senza limiti
+sui coefficienti e sulla precisione si confronterebbero costi differenti. La strategia deve fornire
+la
     risposta corretta per ogni permutazione ammessa dal problema, e si
     conta il numero di osservazioni nel caso peggiore. L'adattività
     riguarda soltanto la scelta delle osservazioni: il gioco resta non
@@ -1598,10 +1639,60 @@ biiettività. Ne segue \(S_g=S_f\) e quindi \(g=f\).
     interrogate. Per quanto appena osservato, la strategia interroga
     quindi le stesse posizioni e riceve le stesse risposte. Le strategie
     fisse già descritte raggiungono i quattro valori della tabella.
-    L'adattività non abbassa dunque nessuno dei quattro minimi nel caso
-    peggiore. La conclusione riguarda dati esatti e strategie
-    deterministiche e non si estende di per sé al rumore, al costo medio
-    o alle strategie randomizzate.
+\end{proof}
+
+La dimostrazione precedente considera strategie deterministiche con dati esatti. Il certificato si
+estende alle strategie casuali che terminano e rispondono correttamente quasi sicuramente su ogni
+ingresso ammesso, nelle condizioni del Corollario~\ref{cor:cert}. Il caso con probabilità positiva
+di errore richiede un'analisi distinta.
+
+\begingroup
+\renewcommand{\thetheorem}{\thesection.9b}
+\def\theHtheorem{\theHsection.9b}
+\begin{corollary}[Certificati positivi]\label{cor:cert}
+Su ogni esito separabile ciascuno dei quattro limiti inferiori della Proposizione~\ref{prop:costi}
+vale anche quasi sicuramente per strategie casuali a errore nullo. Per ogni distribuzione sostenuta
+sugli esiti separabili i valori della Tabella~\ref{tab:costi} sono quindi minimi medi, purché la
+strategia sia corretta sull'intero dominio del rispettivo problema.
+\end{corollary}
+\endgroup
+\addtocounter{theorem}{-1}
+\begin{proof}
+Per un esito separabile \(f\) si compongano gli scambi usati per l'identità a destra di \(f\),
+ottenendo \(f\circ T\). Gli scambi locali completi restano nel gruppo. Una trasposizione di due
+sole posizioni resta esterna dopo composizione con \(f\). Nei rispettivi casi le risposte osservate
+non cambiano, quindi anche le successive richieste coincidono. Fissiamo la sequenza di scelte
+casuali della strategia. Gli ingressi sono in numero finito. L'intersezione degli eventi di arresto
+e correttezza, uno per ingresso, ha probabilità uno. Su tale evento vale il limite deterministico
+su ogni ingresso positivo. Le scelte fisse raggiungono il limite. Per distribuzioni che assegnano
+massa agli esiti esterni il riconoscimento può invece terminare prima, per esempio alla prima somma
+incompatibile con \ref{thm:statistiche-fibra}.
+\end{proof}
+
+\begingroup
+\renewcommand{\thetheorem}{\thesection.9c}
+\def\theHtheorem{\theHsection.9c}
+\begin{corollary}[Osservazioni miste]\label{cor:miste}
+Se a costo unitario si può scegliere a ogni passo una somma oppure un'immagine, con dati esatti e
+strategie deterministiche i minimi nel caso peggiore sono \(b-1\) per la ricostruzione e \(m(b-1)\)
+per il riconoscimento.
+\end{corollary}
+\endgroup
+\addtocounter{theorem}{-1}
+\begin{proof}
+Sotto promessa ogni risposta tocca al più un simbolo per asse. Con meno di \(b-1\) risposte uno
+scambio di due simboli intatti lascia tutti i dati invariati. Per riconoscere, su un ramo positivo
+siano \(p\) le immagini distinte lette e \(s_i\) le somme distinte al livello \(i\). Si ponga
+\(k_i=\max(0,b-1-s_i)\). Se \(k_i>0\), fissate le altre cifre, dei \(k_i+1\) punti relativi ai
+simboli omessi al più uno può rimanere inesplorato. Altrimenti la trasposizione dei due punti
+conserva tutte le letture e dà un esito esterno. Le \(n\) sezioni di uno stesso asse sono
+disgiunte. Pertanto
+\[
+p\ge n\max_i k_i\ge m\max_i k_i\ge\sum_i k_i,
+\]
+poiché \(n\ge2^{m-1}\ge m\). Ne segue \(p+\sum_i s_i\ge m(b-1)\). Le strategie pure della tabella
+raggiungono entrambi i minimi. È consentito usare uno solo dei due strumenti.
+\end{proof}
 
     Il confronto riguarda il numero di dati conservati. Ogni somma
     aggrega \(b^{m-1}\) immagini e può occupare più cifre di una singola
@@ -1640,6 +1731,12 @@ biiettività. Ne segue \(S_g=S_f\) e quindi \(g=f\).
     \((y_{i,t}-C_i)/b^{m-1+i}\) all'intero più vicino e si completa
     ciascuna lista con l'eventuale cifra mancante.
 
+La ricostruzione sotto promessa non verifica la promessa stessa. Su 27 carte (cfr.
+\S\,\ref{sec:27}), scambiando nell'identità le sole immagini di 0 e 1, le somme del livello zero
+diventano 109, 116 e 126. Con \(C_0=108\) e passo 9, l'arrotondamento dei candidati restituisce 0,
+1 e 2. Gli altri livelli restano invariati. Il codice restituito è quello dell'identità, mentre la
+permutazione osservata non è separabile.
+
     Per la decisione, vettori di classi opposte sono distinti per la
     Proposizione~\ref{prop:min} e hanno coordinate intere. La distanza
     uniforme è dunque almeno uno. Lo scambio delle sole immagini di
@@ -1651,8 +1748,20 @@ biiettività. Ne segue \(S_g=S_f\) e quindi \(g=f\).
 
     In entrambi i casi il punto medio dei due vettori che realizzano
     la distanza minima è compatibile con entrambi gli esiti alla rispettiva
-    soglia. Nessun procedimento può allora garantire la risposta.
+soglia. Il medesimo punto medio resta compatibile con entrambi gli esiti per ogni limite di errore
+maggiore, perché gli insiemi delle perturbazioni ammesse sono crescenti. L'impossibilità vale
+quindi alla soglia e oltre, in entrambi i problemi.
     \end{proof}
+
+Se si deve decidere la separabilità e, in caso positivo, restituire il codice, con somme esatte
+bastano e occorrono \(m(b-1)\) letture nel caso peggiore. Per ogni sottofamiglia ammissibile
+fissata la soglia uniforme è \(\delta<1/2\). Infatti il test restituisce già il codice nei casi
+positivi e ogni procedura congiunta risolve anche la decisione.
+
+Qui la soglia è metà della minima distanza uniforme fra profili che richiedono risposte diverse.
+Una domanda distinta è quanto possano differire due permutazioni quando le rispettive somme sono
+vicine. Il \S\,\ref{sec:stabilita} affronta questa seconda domanda. Per il confronto con le
+proiezioni tomografiche \cite{brunetti,alpers-survey} si veda il \S\,\ref{sec:letteratura}.
 
     L'ordine delle operazioni è importante. Per il riconoscimento si
     arrotondano le somme osservate prima di recuperare quelle omesse.
@@ -1664,6 +1773,11 @@ biiettività. Ne segue \(S_g=S_f\) e quindi \(g=f\).
        \bigl|\widehat{\Sigma}_{i,t}-\Sigma_{i,t}(\pi)\bigr|
        =\Bigl|\sum_{u\ne t}e_{i,u}\Bigr|\le (b-1)\delta.
     \]
+Nel regime \(\delta<1/2\), completare prima dell'arrotondamento è sicuro se \((b-1)\delta<1/2\).
+Per \(b=2\) ciò vale sempre. Per \(b\ge3\), a partire da \(\delta=1/[2(b-1)]\), errori concordi
+possono portare la stima a metà fra due interi e, oltre tale valore, farle superare la metà. Si
+perde dunque la garanzia di arrotondamento univoco della sola stima. Arrotondare prima le letture
+evita il problema.
     Per la ricostruzione di un esito separabile si arrotondano invece
     i valori normalizzati e poi si completa ciascuna permutazione locale.
 
@@ -1677,7 +1791,71 @@ biiettività. Ne segue \(S_g=S_f\) e quindi \(g=f\).
     Alla soglia, il punto medio dei due vettori di somme osservate
     è compatibile con entrambi gli esiti.
 
-\section{Il caso delle ventisette carte}
+Il peso \(b^{m-1+i}\) determina la tolleranza alla ricostruzione della cifra \(i\) sotto promessa.
+Per il riconoscimento occorre invece separare il profilo di un esito separabile da quelli esterni
+anche quando gli altri livelli sono misurati esattamente.
+
+\begin{theorem}[Riconoscimento con limiti per livello]\label{thm:livelli}
+Fissata una sottofamiglia ammissibile, con errori reali \(|e_{i,t}|\le\delta_i\) la decisione è
+garantita se e solo se \(\delta_i<1/2\) per ogni \(i\), con una sola eccezione. Per \((b,m)=(2,2)\)
+occorrono e bastano \(\delta_0<1/2\) e \(\delta_1<1\). La dimostrazione è in
+appendice~\ref{app:livelli}.
+\end{theorem}
+
+\subsection{Stabilità rispetto agli scarti delle somme}\label{sec:stabilita}
+
+Riprendiamo l'identità verticale del \S\,\ref{sec:statistiche-fibre}. Se le somme differiscono, il
+certificato additivo misura ancora metà dell'energia degli spostamenti.
+
+\begin{theorem}[Stabilità quadratica]\label{thm:stabilita}
+Siano \(f=\pi_{\boldsymbol{\rho}}\) separabile e \(\pi\in\mathfrak{S}_N\) arbitraria. Poniamo
+\[\Delta_{i,t}=\Sigma_{i,t}(\pi)-\Sigma_{i,t}(f),\qquad E=\sum_x(\pi(x)-f(x))^2.\]
+Fissato \(\varepsilon\ge0\), se \(|\Delta_{i,t}|\le\varepsilon\) per tutte le somme, allora
+\[
+E\le 2\varepsilon\lfloor b^2/4\rfloor\frac{N-1}{b-1}.
+\]
+Se il vincolo vale per ogni \(t\ne u_i\) a ciascun livello \(i\), sia \(a_i=\rho_i(u_i)\) il valore
+locale di uscita associato al simbolo di ingresso omesso \(u_i\). Allora
+\[
+E\le 2\varepsilon\sum_i b^i\left[\frac{b(b-1)}2-a_i(b-1-a_i)\right]
+\le \varepsilon b(N-1).
+\]
+Per ogni \(b,m\ge2\) le costanti uniformi per i dati completi e per una omissione per livello sono
+ottimali al variare delle coppie e di \(\varepsilon\). Non è dimostrata l'ottimalità per ogni
+\(\varepsilon\) prefissato.
+\end{theorem}
+\begin{proof}
+Il totale e la norma quadratica sono comuni alle due permutazioni. Posto
+\(D_i(r)=\Delta_{i,\rho_i^{-1}(r)}\), si ha \(\sum_r D_i(r)=0\) e, per ogni scelta dei centri
+\(c_i\),
+\[
+\begin{aligned}
+E&=2\sum_x f(x)(f(x)-\pi(x))=-2\sum_i b^i\sum_r rD_i(r)
+\\&=2\sum_i b^i\sum_r(c_i-r)D_i(r).
+\end{aligned}
+\]
+Con tutte le somme si prende \(c_i=(b-1)/2\). La somma dei moduli dei coefficienti interni è
+\(\lfloor b^2/4\rfloor\). Con un'omissione si prende per \(c_i\) il valore locale corrispondente al
+simbolo omesso. Si applica la disuguaglianza triangolare ai termini con coefficiente non nullo. Il
+coefficiente del dato omesso si annulla e \(\sum_r|c_i-r|=b(b-1)/2-c_i(b-1-c_i)\). Sommando la
+progressione geometrica si ottengono le stime indicate.
+
+Per profili realizzati, ogni termine con coefficiente non nullo deve saturare la propria
+maggiorazione perché i pesi \(b^i\) sono positivi. Questa condizione è anche sufficiente. Con tutte
+le somme si richiede dunque \(D_i(r)=\varepsilon\,\mathrm{sgn}(c_i-r)\) per \(r\ne c_i\), con
+scarto nullo al centro se presente. Per la stima raffinata si richiede \(D_i(r)=\varepsilon\,\mathrm{sgn}(a_i-r)\)
+per ogni \(r\ne a_i\), mentre \(D_i(a_i)=-\sum_{r\ne a_i}D_i(r)\). Per l'uguaglianza nella stima
+uniforme con omissioni e \(\varepsilon>0\) si richiede inoltre \(a_i\in\{0,b-1\}\) a ogni livello.
+Se \(\varepsilon=0\), in tutti i casi \(\pi=f\). Le costruzioni in appendice~\ref{app:costanti}
+dimostrano l'ottimalità uniforme.
+\end{proof}
+
+Qui \(\varepsilon\) misura lo scarto fra profili esatti. Per due esiti compatibili con una stessa
+lettura entro \(\delta\) si può usare \(2\delta\). Su 27 carte gli scambi disgiunti sull'identità
+\((0\,1),\ldots,(24\,25)\) spostano 26 carte con scarti \((1,-1,0)\) su ciascun asse. Un piccolo
+scarto non implica quindi pochi spostamenti.
+
+\section{Il caso delle ventisette carte}\label{sec:27}
 
 	Per \(b=m=3\) ogni posizione da \(0\) a \(26\) si scrive
 	\(x=(a_2a_1a_0)_3\). Ogni fibra contiene nove posizioni e per gli
@@ -1703,6 +1881,9 @@ biiettività. Ne segue \(S_g=S_f\) e quindi \(g=f\).
 	In ogni riga si può omettere una qualunque delle tre somme, per un
 	totale di \(3^3=27\) sottofamiglie minime.
 
+	Per ciascuna di esse il Teorema~\ref{thm:noise} dà le soglie
+	\(\delta<9/2\) per la ricostruzione sotto promessa e
+	\(\delta<1/2\) per il riconoscimento con errori reali.
 	Se la separabilità è nota, la distanza minima \(9\) fra i vettori
 	delle somme permette di correggere errori interi fino a \(4\) per somma.
 	Per il riconoscimento, se si omette la somma di livello zero per
@@ -1909,6 +2090,8 @@ biiettività. Ne segue \(S_g=S_f\) e quindi \(g=f\).
 	\(L=\mcm(\ell_{m-1},\ldots,\ell_0)\) passi. Si ottengono quindi
 	\(\bigl(\prod_i\ell_i\bigr)/L\) cicli di lunghezza \(L\).
 	Al variare della scelta, questi prodotti ripartiscono gli indirizzi.
+La regola del prodotto di cicli è quella dell'azione prodotto \cite[\S~3.1]{product}. Il conteggio
+seguente la applica ai tipi locali di \(\mathfrak{S}_3\).
 
 	\begin{remark}
 		In \(\mathfrak{S}_b\) le classi di coniugio sono determinate dal tipo di ciclo e sono
@@ -1927,7 +2110,7 @@ biiettività. Ne segue \(S_g=S_f\) e quindi \(g=f\).
 	sette tipi di ciclo in \(\mathfrak{S}_{27}\). Indichiamo con \(s\)
 	il numero di trasposizioni e con \(c\) il numero di cicli di lunghezza
 	tre fra i fattori locali. I fattori rimanenti sono identità.
-	Nella tabella \(\ell^a\) indica \(a\) cicli di lunghezza \(\ell\).
+	Nella tabella \(\ell^a\) indica \(a\) cicli di lunghezza~\(\ell\).
 	\[
 	\begin{array}{cclrr}
 	\toprule
@@ -1992,93 +2175,87 @@ biiettività. Ne segue \(S_g=S_f\) e quindi \(g=f\).
 	La soglia ottimale aumenta dunque di un fattore \(b^{m-1}\)
 	(Teorema~\ref{thm:noise}).
 
-	\subsection{Rapporto con la letteratura e formulazione digitale}\label{sec:letteratura}
+Consentire di alternare immagini e somme a costo unitario non abbassa il migliore dei due costi
+puri per ciascun compito (Proposizione~\ref{prop:costi} e Corollario~\ref{cor:miste}). La
+precisione richiesta dipende invece dalla risposta cercata. Perché la decisione sia possibile
+occorre distinguere anche uno scambio isolato da un esito del gioco. Se i profili non coincidono,
+la stima di \ref{thm:stabilita} conserva un'informazione quantitativa sugli spostamenti, senza
+garantire che poche carte abbiano cambiato posizione.
 
-	Gli strumenti della trattazione appartengono a quadri matematici
-	precedenti. Il rapporto fra giochi di Gergonne, notazione posizionale e
-	ordinamento per cifre è discusso da Bolker \cite{bolker}. La teoria dei
-	mescolamenti perfetti è sviluppata da Diaconis, Graham e Kantor
-	\cite{diaconis-graham-kantor}. Matrici di permutazione, prodotti di
-	Kronecker, matrici di commutazione e riordinamenti dei fattori
-	costituiscono il linguaggio algebrico utilizzato qui; per questi ultimi
-	strumenti si rinvia a Henderson e Searle \cite{henderson-searle} e a
-	D'Angeli e Donno \cite{dangeli-donno}. L'azione indipendente sulle
-	coordinate realizza il gruppo di base di un prodotto intrecciato in
-	azione prodotto, nel quadro descritto da Praeger e Schneider
-	\cite{praeger-schneider}.
+\subsection{Risultati precedenti e portata della formulazione digitale}\label{sec:letteratura}
 
-	Anche la determinazione di insiemi discreti mediante le proiezioni sugli
-	assi appartiene alla letteratura precedente, nella quale si colloca il
-	lavoro di Fishburn, Lagarias, Reeds e Shepp \cite{fishburn-et-al}.
-	Il collegamento con il principio di unicità di Kemperman
-	\cite[Lemma~2.14]{kemperman} è esplicitato nel
-	\S\,\ref{sec:statistiche-fibre} mediante la rappresentazione per altezze.
-	Per i marginali unidimensionali di matrici binarie si veda
-	Vallejo~\cite{vallejo}.
+\paragraph*{Strutture già descritte.}
+Il rapporto fra gioco di Gergonne, notazione posizionale e ordinamento per cifre è discusso da
+Bolker \cite{bolker}. La teoria dei mescolamenti perfetti comprende il caso binario di
+\cite{diaconis-graham-kantor} e la descrizione del gruppo su \(b^m\) carte di Medvedoff e Morrison
+\cite[Teorema~2, discussione e prova alle pp.~5 e 7--9 della copia consultata]{medvedoff}. Questi
+ultimi riordinano i blocchi e ne intercalano le carte. Invertendo le operazioni e facendo variare
+l'ordine dei blocchi si ritrovano gli stadi ordinari senza rovesciamento. Invertire i generatori
+conserva il gruppo generato. In esso la rotazione ciclica permuta i fattori di
+\(\mathfrak{S}_b^m\). Un ciclo di \(m\) stadi realizza il gruppo di base. Su 27 carte il gruppo di
+base ha ordine \(6^3=216\) e il gruppo generato dagli stadi ha ordine \(3\cdot216=648\). Per la
+rotazione e l'azione su blocchi di cifre si veda \cite[Lemmi~3.1--3.2 della v1]{amarra}, per la
+classificazione \cite{xia}. Una permutazione di un blocco può mescolarne le singole
+cifre.
 
-    Per \(m=2\) esiste anche una lettura diretta. La matrice
-    \(B_{qr}=b\rho_1(q)+\rho_0(r)\) è additiva nel senso di
-    Avella-Alaminos e Vallejo~\cite[Teorema~7.2]{avella}.
-    Infatti l'ordine delle sue entrate è realizzato dalle somme dei
-    pesi \(b\rho_1(q)\) e \(\rho_0(r)\). La proprietà di
-    \(\pi\)-unicità lì stabilita significa che, fissate le somme di
-    riga e colonna e il multinsieme delle entrate, la matrice è unica.
-    Nel nostro caso il multinsieme è già assegnato dalla biiettività.
+\paragraph*{Equivalenze.}
+L'azione indipendente sulle cifre è l'azione a coordinate fisse del gruppo di base
+\cite{praeger-schneider,medvedoff}. La rappresentazione mediante prodotti di Kronecker e
+riordinamenti dei fattori usa gli strumenti di \cite{henderson-searle,dangeli-donno}. La
+separabilità della permutazione richiede qui una permutazione locale per ogni asse. La sola forma
+cartesiana delle singole fibre di una funzione non garantisce né partizioni locali comuni né tale
+azione. Sotto promessa di separabilità, la scelta delle osservazioni esatte equivale a una scelta
+di punti di base in due azioni differenti \cite{bailey}. L'identificazione adattiva rientra nel
+risultato generale di \cite[\S~4]{copeland}. Per la decisione fra tutte le permutazioni occorre
+inoltre produrre un concorrente esterno. Il Teorema~\ref{thm:noise} determina le distanze minime
+per le somme conservate, distinguendo fra due esiti separabili e due esiti di classe
+diversa.
 
-    Nel caso delle ventisette carte, Medvedoff e Morrison
-    \cite[Teorema~2 e discussione precedente]{medvedoff} riconoscono
-    le azioni locali osservando come si permutano i gruppi di carte,
-    i sottogruppi e le carte al loro interno. Il gruppo di base è
-    quello del \S\,\ref{sec:separabili}. Gli autori dividono il mazzo in blocchi uguali,
-    li riordinano e ne intercalano le carte. L'operazione inversa
-    distribuisce ciclicamente le carte e ricompone i blocchi nell'ordine
-    originario. Al variare dell'ordine dei blocchi si ottengono così
-    gli stadi ordinari senza rovesciamento. Invertire i generatori
-    lascia invariato il gruppo generato, il prodotto semidiretto del \S\,\ref{sec:blocco}.
-    Per le generalizzazioni e la classificazione dei gruppi di mescolamento
-    si vedano \cite{amarra,xia}. Nel problema inverso del
-    \S\,\ref{sec:statistiche-fibre} si dispone delle sole somme di fibra.
-    La distinzione fra un singolo
-    scambio e una trasposizione locale nella Proposizione~\ref{prop:min}
-    mostra esattamente quando questi dati cessano di bastare.
+\paragraph*{Conseguenze di risultati pubblicati.}
+La determinazione mediante proiezioni e marginali è studiata in \cite{fishburn-et-al,vallejo}. Con
+la rappresentazione per altezze, l'unicità di \ref{thm:criterio-fibra} discende da \cite[Lemma
+2.14]{kemperman}. L'identità del \S\,\ref{sec:statistiche-fibre} esplicita il rapporto con la prova
+2.15 della stessa fonte. Per \(m=2\), la matrice \(B_{qr}=b\rho_1(q)+\rho_0(r)\) è additiva. La sua
+\(\pi\)-unicità segue da \cite[Teorema 7.2 ed esempio additivo successivo della versione
+arXiv]{avella}. Fissate le somme di riga e colonna e il multinsieme delle entrate, la matrice è
+dunque unica. La biiettività fissa il multinsieme delle entrate. In dimensione generale, il
+criterio di unicità fra densità di \cite[Teorema 4.50]{kemperman} riguarda una classe più ampia.
+L'esistenza di una densità concorrente non assicura quella di una permutazione
+concorrente.
 
-	Nel modello digitale considerato, la separabilità conduce alla formula
-	\[
-	\Sigma_{i,u}
-	=
-	C_i+b^{m-1+i}\rho_i(u),
-	\]
-	con le costanti \(C_i\) determinate nella sezione~\ref{sec:statistiche-fibre}. L'inversione affine
-	\[
-	\rho_i(u)
-	=
-	\frac{\Sigma_{i,u}-C_i}{b^{m-1+i}}
-	\]
-	recupera le componenti locali. Per una permutazione arbitraria \(\pi\),
-	il secondo membro dell'inversione, calcolato con le somme
-	\(\Sigma_{i,u}(\pi)\), definisce invece i valori candidati
-	\(\widehat{\rho}_i(u)\). Per il Teorema~\ref{thm:criterio-fibra},
-	\(\pi\) è digitalmente separabile se e solo se ciascuna lista
-	\(\bigl(\widehat{\rho}_i(u)\bigr)_{u\in\Db}\) è una permutazione di
-	\(\Db\). In tal caso \(\widehat{\rho}_i=\rho_i\) per ogni livello
-	\(i\), e i candidati ricostruiscono la permutazione assegnata. Questo
-	controllo costituisce il criterio operativo di riconoscimento.
+\paragraph*{Deduzioni autonome nel modello del gioco.}
+Il bilanciamento delle cifre fornisce \(\Sigma_{i,t}=C_i+nb^i\rho_i(t)\). L'inversione produce
+liste candidate che vanno controllate per intero. Quando mancano due simboli di un asse, la
+trasposizione locale completa conserva la separabilità, mentre lo scambio di una sola coppia ne fa
+uscire. Questa distinzione permette di trattare insieme i due problemi di \ref{prop:min} e di
+separarne i certificati. Per le osservazioni rumorose basta distinguere le coppie che richiedono
+risposte diverse, principio presente anche nei codici per la correzione di funzioni nel modello
+binario di Hamming \cite[Definizione~1]{lenz}. Qui le risposte sono reali e i vincoli sono per
+componente. La distanza massima fra immagini corrispondenti, usata anche per codici di permutazioni
+\cite[\S~2]{klove}, interviene sulle singole liste normalizzate. Le omissioni e i pesi dei livelli
+determinano il passaggio alle somme. Le distanze minime sono \(n\) per ricostruire sotto promessa e
+1 per riconoscere.
 
-	La dimostrazione quadratica del Teorema~\ref{thm:criterio-fibra} rimane
-	autonoma. L'argomento può anche essere letto geometricamente:
-	l'uguaglianza delle somme di fibra rende il residuo \(\pi-f\) ortogonale
-	al candidato separabile \(f\), mentre il comune multinsieme dei valori
-	fissa \(\|\pi\|=\|f\|\). L'identità pitagorica impone allora \(\pi=f\).
+\paragraph*{Stabilità.}
+Nella copia consultata, Brunetti e Daurat \cite[\S\S~2--4]{brunetti} studiano la differenza
+simmetrica fra insiemi reticolari al variare delle proiezioni, considerando anche vincoli per
+singola retta, in parte sperimentalmente. Alpers e Gritzmann, nel Teorema~8 della loro rassegna
+\cite[\S~3.2, pp.~9--10 e voce~62]{alpers-survey} attribuito dagli autori a \cite{alpers}, danno
+per \(r\) direzioni e insiemi di uguale cardinalità il limite inferiore \(2(r-1)\) per uno scarto
+totale non nullo fra raggi. Per il lavoro originario il confronto si limita all'abstract e alla
+ripresa degli autori nella rassegna. Le nostre marginali sono sezioni di codimensione uno nello
+spazio di \(m+1\) coordinate. Lo scambio di 0 e 1 dà scarto totale due, inclusa la marginale
+invariata di altezza. Applicare direttamente il limite per \(m+1\) direzioni darebbe invece \(2m\).
+Il Teorema~\ref{thm:stabilita} controlla la somma dei quadrati degli spostamenti, mentre la
+differenza simmetrica fra sottografi misura la somma dei loro valori assoluti.
 
-	La struttura \(\mathfrak{S}_b^m\) e il principio generale di unicità hanno dunque
-	precedenti. La presente trattazione ne sviluppa una formulazione digitale
-	esplicita, collegando le somme di fibra, le costanti \(C_i\), il recupero
-	delle componenti locali e il controllo di riconoscimento al procedimento
-	di distribuzione e raccolta studiato. Nelle fonti direttamente consultate
-	non è stata individuata una formulazione operativa completa che riunisca
-	questi elementi. Questa constatazione delimita il confronto bibliografico
-	effettuato; non viene qui avanzata una rivendicazione di novità o di
-	priorità della procedura.
+\paragraph*{Risultati specifici e portata del confronto.}
+La trattazione collega il procedimento fisico, il test sulle liste, la scelta delle somme
+sufficienti, le distanze fra profili e le stime di stabilità. Per la caratterizzazione con
+concorrenti esterni, le soglie per tutte le selezioni ammissibili e le costruzioni quantitative qui
+esposte non è stato accertato un antecedente equivalente nelle fonti esaminate. Questo esito non
+stabilisce una priorità scientifica. Le prove presentate specificano ciò che vale nel modello
+considerato.
 
 	\subsection{Limiti e sviluppi}
 
@@ -2096,21 +2273,46 @@ biiettività. Ne segue \(S_g=S_f\) e quindi \(g=f\).
 	inoltre distinguere la permutazione fisica del mazzo dalla contrazione
 	delle possibilità relative alla carta scelta.
 
-	La caratterizzazione della Proposizione~\ref{prop:min} riguarda
-    sottofamiglie fissate di singole somme di fibra. Nel caso peggiore,
-    con dati esatti e strategie deterministiche, il minimo \(m(b-1)\)
-    resta valido anche quando le singole somme vengono scelte in modo
-    adattivo (\S\,\ref{sec:statistiche-fibre}). Se si ammettono altre
-    misure, occorre precisarne
-    il costo e la precisione. Le soglie del \S\,\ref{sec:statistiche-fibre} riguardano errori assoluti
-    uniformemente limitati. Restano da studiare la perdita di osservazioni
-    in presenza di rumore e il riconoscimento rispetto ad altre famiglie
-    di partizioni.
+La difficoltà di chiudere un ciclo fisico con fattori disuguali va distinta dalla possibilità di
+invertire le somme su un prodotto cartesiano già assegnato.
+
+\paragraph*{Basi miste.}
+Sia \(N=\prod_i b_i\) con \(b_i\ge1\), \(P_i=\prod_{j<i}b_j\), \(n_i=N/b_i\) e \(x=\sum_iP_i
+d_i(x)\). Supponiamo di avere un prodotto cartesiano completo con la stessa codifica in ingresso e
+in uscita, \(0\le d_i(x)<b_i\) e \(\rho_i\in\mathfrak{S}_{b_i}\). Per un esito separabile a posti
+fissi, nella fibra \(d_i=t\) le altre cifre sono uniformi. Pertanto
+\[
+\Sigma_{i,t}=n_i\sum_{j\ne i}P_j(b_j-1)/2+n_iP_i\rho_i(t).
+\]
+L'inversione delle liste e la prova quadratica di \ref{thm:criterio-fibra} restano valide. Per
+ricostruire occorrono e bastano \(b_i-1\) somme per asse, nel senso che ciascun asse deve
+raggiungere tale minimo. Chiamiamo attivi gli assi con \(b_i>1\). Lo stesso minimo vale per
+riconoscere se almeno due basi superano uno, poiché allora lo scambio di una sola coppia resta
+esterno. Con al più un asse attivo ogni permutazione è separabile e la decisione non richiede dati.
+Se vi sono almeno due assi attivi, per selezioni che conservano almeno \(b_i-1\) somme a ciascun
+livello le soglie uniformi di riconoscimento e ricostruzione sono rispettivamente \(1/2\) e
+\(\tfrac12\min_{i:b_i>1}n_iP_i\), con disuguaglianza stretta. Lo scambio delle immagini di 0 e 1
+modifica di una unità solo due somme sul primo asse attivo. Per la ricostruzione, la prova di
+\ref{thm:noise} usa ora il passo minimo fra gli assi attivi. L'ordine dei fattori può quindi
+incidere sulla precisione richiesta. Queste deduzioni riguardano il prodotto assegnato (cfr.
+\cite{kemperman,bailey}). La dinamica fisica resta soggetta ai limiti dell'appendice~\ref{app:rettangolo}.
+
+\paragraph*{Perdita di dati.}
+Per i costi con dati esatti si vedano la Proposizione~\ref{prop:costi} e i Corollari~\ref{cor:cert}
+e~\ref{cor:miste}. Se sono noti gli indici delle osservazioni rimaste, la
+Proposizione~\ref{prop:min} decide la sufficienza dei dati. Con due omissioni sullo stesso livello
+si ha ambiguità già senza rumore. Negli altri casi valgono le soglie di \ref{thm:noise} e, per
+limiti distinti nel riconoscimento, di \ref{thm:livelli}. Restano da esaminare le letture prive
+degli indici originari, la presenza di un numero limitato di valori alterati in posizioni ignote e
+il costo delle misure con precisione vincolata. Per partizioni che non provengono da un prodotto
+cartesiano completo occorre inoltre stabilire quali proprietà sostituiscano il bilanciamento delle
+cifre.
+
 
 \appendix
 
 	\section{Il caso rettangolare
-		\texorpdfstring{\(N=i\,j\)}{N=ij} e la dinamica informativa}
+		\texorpdfstring{\(N=i\,j\)}{N=ij} e la dinamica informativa}\label{app:rettangolo}
 
 	La fattorizzazione \(N=b^m\) utilizza livelli omogenei. Nei procedimenti
 	rettangolari il numero delle carte assume invece la forma
@@ -2153,6 +2355,7 @@ biiettività. Ne segue \(S_g=S_f\) e quindi \(g=f\).
 	\[
 	K_{j,i}^{-1}=K_{i,j}=K_{j,i}^{\mathsf T}.
 	\]
+Per le convenzioni di mescolamento si confronti \cite[\S~4, (7)--(9)]{xia}.
 
 	Sia \(\tau\in \mathfrak{S}_i\) la permutazione che assegna alla colonna \(r\) la
 	posizione di blocco \(\tau(r)\), e sia \(P_\tau\) la sua matrice. Conservando
@@ -2204,6 +2407,9 @@ biiettività. Ne segue \(S_g=S_f\) e quindi \(g=f\).
 
 	La funzione \(F_c(x)=\lfloor(x+ijc)/i\rfloor\) rientra nella famiglia
 	studiata da Harrison, Brennan e Gapinski \cite{harrison}.
+Per la relazione fra rango nella pila, posizione globale e iterazione si confrontino i
+Teoremi~3.2--3.4 di \cite{deb}. Qui distinguiamo inoltre l'insieme raggiungibile al variare delle
+risposte da quello condizionato alla risposta osservata.
 	Per il gioco classico delle ventuno carte,
 	\[
 	i=3,
@@ -2216,6 +2422,7 @@ biiettività. Ne segue \(S_g=S_f\) e quindi \(g=f\).
 	\[
 	F(x)=7+\left\lfloor\frac{x}{3}\right\rfloor.
 	\]
+Il punto fisso è \(10\) nella numerazione da zero (cfr. \cite[Teorema~1 del preprint]{champanerkar-jani}).
 	Partendo da
 	\[
 	X_0=\{0,1,\dots,20\},
@@ -2242,6 +2449,61 @@ biiettività. Ne segue \(S_g=S_f\) e quindi \(g=f\).
 	la dinamica del mazzo dalla dinamica informativa e segna il confine naturale
 	della struttura digitalmente separabile sviluppata nel corpo dell'articolo.
 
+\section{Dimostrazioni sulle soglie e sulla stabilità}
+\subsection{Dimostrazione del Teorema~\ref{thm:livelli}}\label{app:livelli}
+
+Due esiti sono compatibili con una stessa lettura se e solo se gli scarti assoluti osservati non
+superano \(2\delta_i\) sui rispettivi livelli. Per la sufficienza di tale criterio basta il punto
+medio. Con limiti strettamente inferiori a \(1/2\) su tutti i livelli si arrotonda e si applica
+\ref{prop:min}.
+
+Salvo il livello alto su quattro carte, per la necessità costruiamo dall'identità un esito con due
+soli scarti non nulli, \(+1,-1\), al livello prescritto \(i\). È esterno per
+\ref{thm:statistiche-fibra} perché fra separabili ogni scarto non nullo è multiplo di \(nb^i\ge2\).
+Almeno uno scarto è osservato. Per \(i=0\) basta scambiare le immagini di 0 e 1. Per \(i>0\) siano
+\(B=b^i\) e \(T_j\) lo scambio delle immagini nelle posizioni \(j,j+1\). Numeriamo da zero i
+blocchi di lunghezza \(B\). Ogni scambio disgiunto dà variazioni \(+1,-1\) agli estremi. Sugli assi
+inferiori l'effetto dipende da \(j\bmod B\). Un contributo per residuo dà somma nulla per
+telescopaggio ciclico. L'unico scambio fra blocchi sarà \(T_{B-1}\).
+
+Se \(B\) è dispari usare \(T_{2j}\) per \(0\le j<B\). Gli inizi coprono tutti i residui poiché 2 è
+invertibile modulo \(B\). Se \(B\) è pari e vi sono almeno tre blocchi, usare \(T_{B-1}\), gli
+inizi locali dispari \(1,3,\ldots,B-3\) nel blocco uno e quelli pari \(0,2,\ldots,B-2\) nel blocco
+due. Anche qui gli scambi sono disgiunti e i residui completi.
+
+Con due soli blocchi si ha \(b=2\) e \(i=m-1\). Per \(B\ge4\) usare \(T_{B-1}\), gli inizi pari da
+0 a \(B-6\) nel blocco zero e quelli dispari da 1 a \(B-3\) nel blocco uno. Gli intervalli vuoti
+non danno operazioni. Infine applicare \(T_{2B-2}\). Sulle ultime tre posizioni le variazioni
+complessive sono \((1,1,-2)\). Ciò equivale al contributo dell'inizio locale \(B-3\) e a due
+contributi di \(B-2\). Rispetto alla lista completa l'inizio \(B-4\) è sostituito da una copia
+aggiuntiva di \(B-2\). Entrambi i passi pari cambiano solo la cifra binaria bassa da 0 a 1. Si
+conserva quindi la cancellazione su tutti gli assi inferiori. In ciascuna costruzione solo il primo
+confine modifica la cifra \(i\), senza modifiche superiori.
+
+Restano quattro carte. Lo scambio di 0 e 2 dà scarti alti di modulo due e scarti bassi nulli.
+Viceversa, sotto i limiti indicati, due esiti compatibili di classi opposte avrebbero le stesse
+somme basse per integralità e completamento. Queste valgono 2 e 4 e impongono le coppie di immagini
+\(\{0,2\}\) e \(\{1,3\}\). Ogni fibra alta prende un valore da ciascuna coppia. Ogni somma alta è
+dispari. Uno scarto alto pari di modulo inferiore a due è nullo. Completando le somme si
+contraddice \ref{prop:min}.
+
+\subsection{Realizzazione delle costanti del Teorema~\ref{thm:stabilita}}\label{app:costanti}
+
+Per \(f\) identità, si applichi alla cifra \(i\) una permutazione \(\tau\) se tutte le cifre
+inferiori di ingresso sono nulle, lasciandola altrimenti invariata. La condizione è sempre vera al
+livello zero. Si inverte dal basso verso l'alto, quindi si ottiene una permutazione. Nella fibra
+\(d_i=t\) ogni cifra \(j\ne i\) dà scarto totale zero, perché variando \(d_j\) a parità delle altre
+cifre si percorre una permutazione completa. Per la cifra \(i\) vi sono \(b^{m-1-i}\) ingressi
+attivi, ciascuno con variazione \(b^i(\tau(t)-t)\). Pertanto \(\Delta_{i,t}=n(\tau(t)-t)\).
+
+Per il primo limite, con \(k=\lfloor b/2\rfloor\) e \(h=\lceil b/2\rceil\), scambiare ogni \(r<k\)
+con \(r+h\) e fissare l'eventuale centro. Si ottiene uguaglianza per \(\varepsilon=nh\). Per il
+limite uniforme con omissioni prendere \(\tau(t)=(t+1)\bmod b\) e omettere il simbolo \(b-1\) su
+ogni asse. Gli scarti osservati valgono \(n\), quello omesso vale \(-(b-1)n\). Si ottiene
+uguaglianza per \(\varepsilon=n\). Per omissioni prefissate scegliere un separabile \(f\) che mandi
+ogni simbolo omesso in \(b-1\) e sostituire la coppia \((\mathrm{id},\pi)\) con \((f,\pi\circ f)\).
+Il cambio di variabile conserva l'energia e riordina le fibre.
+
 	\begin{thebibliography}{99}
         \raggedright
 
@@ -2266,6 +2528,7 @@ biiettività. Ne segue \(S_g=S_f\) e quindi \(g=f\).
 		\emph{Using a Card Trick to Illustrate Fixed Points and Stability},
 		PRIMUS \textbf{25} (2015), n.~5, 473--483.
 		\href{https://doi.org/10.1080/10511970.2015.1031308}{doi:10.1080/10511970.2015.1031308}.
+Per il confronto sul punto fisso si usa anche il preprint \emph{Stable Fixed Points of Card Trick Functions}, \href{https://arxiv.org/abs/1308.3396}{arXiv:1308.3396}, Teorema~1.
 
 		\bibitem{quintero}
 		R. Quintero,
@@ -2284,6 +2547,7 @@ biiettività. Ne segue \(S_g=S_f\) e quindi \(g=f\).
 		\emph{Shuffling matrices, Kronecker product and Discrete Fourier Transform},
 		Discrete Applied Mathematics \textbf{233} (2017), 1--18.
 		\href{https://doi.org/10.1016/j.dam.2017.08.018}{doi:10.1016/j.dam.2017.08.018}.
+Versione \href{https://arxiv.org/abs/1605.09635}{arXiv:1605.09635}.
 
 		\bibitem{praeger-schneider}
 		C.~E. Praeger e C. Schneider,
@@ -2351,7 +2615,7 @@ biiettività. Ne segue \(S_g=S_f\) e quindi \(g=f\).
     C. Amarra, L. Morgan e C.~E. Praeger, \emph{Generalised shuffle groups},
     Israel Journal of Mathematics \textbf{244} (2021), n.~2, 807--856.
     \href{https://doi.org/10.1007/s11856-021-2194-1}{doi:10.1007/s11856-021-2194-1}.
-    \href{https://arxiv.org/abs/1908.05128}{arXiv:1908.05128}.
+    \href{https://arxiv.org/abs/1908.05128v1}{arXiv:1908.05128v1}.
 
     \bibitem{xia}
     B. Xia, J. Zhang, Z. Zhang e W. Zhu,
@@ -2365,4 +2629,56 @@ biiettività. Ne segue \(S_g=S_f\) e quindi \(g=f\).
         \(x\mapsto\lfloor(x+r)/p\rfloor\)},
         Discrete Applied Mathematics \textbf{82} (1998), 103--113.
         \href{https://doi.org/10.1016/S0166-218X(97)00132-7}{doi:10.1016/S0166-218X(97)00132-7}.
+
+\bibitem{bailey}
+R.~F. Bailey e P.~J. Cameron,
+\emph{Base size, metric dimension and other invariants of groups and graphs},
+Bulletin of the London Mathematical Society \textbf{43} (2011), 209--242.
+\href{https://doi.org/10.1112/blms/bdq096}{doi:10.1112/blms/bdq096}.
+Copia degli autori, \url{https://webspace.maths.qmul.ac.uk/p.j.cameron/preprints/bsod.pdf}.
+
+\bibitem{copeland}
+D. Copeland e J. Pommersheim,
+\emph{Quantum query complexity of symmetric oracle problems},
+Quantum \textbf{5} (2021), 403.
+\href{https://doi.org/10.22331/q-2021-03-07-403}{doi:10.22331/q-2021-03-07-403}.
+
+\bibitem{brunetti}
+S. Brunetti e A. Daurat,
+\emph{Stability in Discrete Tomography: Linear Programming, Additivity and Convexity},
+DGCI 2003, Springer.
+\href{https://doi.org/10.1007/978-3-540-39966-7_38}{doi:10.1007/978-3-540-39966-7\_38}.
+Copia consultata, \url{https://citeseerx.ist.psu.edu/document?doi=bff476e3b3f29a3ba80fe34dc7a7fa875f5d17c5&repid=rep1&type=pdf}.
+
+\bibitem{alpers-survey}
+A. Alpers e P. Gritzmann,
+\emph{On the Reconstruction of Static and Dynamic Discrete Structures}, 2018.
+\href{https://arxiv.org/abs/1809.06141v1}{arXiv:1809.06141v1}.
+
+\bibitem{alpers}
+A. Alpers e P. Gritzmann,
+\emph{On Stability, Error Correction, and Noise Compensation in Discrete Tomography},
+SIAM Journal on Discrete Mathematics \textbf{20} (2006), n.~1, 227--239.
+\href{https://doi.org/10.1137/040617443}{doi:10.1137/040617443}.
+
+\bibitem{lenz}
+A. Lenz, R. Bitar, A. Wachter-Zeh ed E. Yaakobi,
+\emph{Function-Correcting Codes},
+IEEE Transactions on Information Theory \textbf{69} (2023), n.~9.
+\url{https://yaakobi.net.technion.ac.il/files/2024/02/80_FCC_IT23.pdf}.
+
+\bibitem{klove}
+T. Kl{\o}ve, T.-T. Lin, S.-C. Tsai e W.-G. Tzeng,
+\emph{Permutation Arrays Under the Chebyshev Distance}, 2009.
+\href{https://arxiv.org/abs/0907.2682v1}{arXiv:0907.2682v1}.
+
+\bibitem{product}
+P.~J. Cameron, D.~A. Gewurz e F. Merola,
+\emph{Product action}, versione del 30 gennaio 2004.
+\url{https://webspace.maths.qmul.ac.uk/p.j.cameron/preprints/product.pdf}.
+
+\bibitem{deb}
+D. Deb,
+\emph{The 21 Card Trick and its Generalization}.
+\href{https://arxiv.org/abs/1809.04072v3}{arXiv:1809.04072v3}.
     \end{thebibliography}
