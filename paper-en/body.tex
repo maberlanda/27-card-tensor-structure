@@ -2,8 +2,7 @@
 We study non-adaptive procedures of cyclic dealing and collection on \(N=b^m\) positions, with
 \(b,m\ge2\). After \(m\) stages, the outcomes are the \((b!)^m\) permutations that act
 independently on the base-\(b\) digits. For a fixed order of the factors, the corresponding matrices
-admit a unique factorization into Kronecker products of permutation matrices of order
-\(b\).
+admit a unique factorization into Kronecker products of \(b\times b\) permutation matrices.
 
 We consider the sums of the images of the positions that share a given digit. The inversion of
 these sums and a principle of additive uniqueness make it possible to recognize the outcomes of the
@@ -114,8 +113,8 @@ illustrates the results.
 	also make it possible to reconstruct these factors and provide a
 	recognition criterion that does not presuppose the separability of the given permutation.
 
-\S\S\,\ref{sec:modello}--\ref{sec:rovesciamenti} describe the outcomes by means of rotations of the
-factors and local actions. \S\,\ref{sec:statistiche-fibre} addresses two tasks. In the first, the
+Sections~\ref{sec:modello}--\ref{sec:rovesciamenti} describe the outcomes by means of rotations of the
+factors and local actions. Section~\ref{sec:statistiche-fibre} addresses two tasks. In the first, the
 permutation is known to belong to the group of outcomes, and its factors are sought. In the second,
 membership must be decided from the observations alone. Identification under the promise is related
 to the theory of bases \cite{bailey,copeland}. The uniqueness needed for recognition follows
@@ -129,7 +128,7 @@ Theorems~\ref{thm:noise}--\ref{thm:livelli} determine the precision needed to gu
 answer. Theorem~\ref{thm:stabilita}, by contrast, estimates the quadratic distance between outcomes
 from the discrepancies between their sums.
 
-    The distinction between the two problems also emerges from the comparison with the
+    The distinction between recognition and reconstruction also emerges from the comparison with the
     images of individual positions. For the twenty-seven cards, two suitably
     chosen images suffice to reconstruct an outcome known to be separable.
     To decide whether an arbitrary permutation is separable, twenty-six are needed
@@ -1622,7 +1621,7 @@ strategy must give the
     strategies already described attain the four values of the table.
 \end{proof}
 
-The preceding proof considers deterministic strategies with exact data. The certificate extends
+The preceding proof considers deterministic strategies with exact data. The argument extends
 to randomized strategies that almost surely terminate and answer correctly on every
 admitted input, under the conditions of Corollary~\ref{cor:cert}. The case with positive error
 probability requires a separate analysis.
@@ -1643,10 +1642,10 @@ For a separable outcome \(f\), compose the swaps used for the identity on the ri
 obtaining \(f\circ T\). The complete local swaps remain in the group. A transposition of only two
 positions remains outside it after composition with \(f\). In the respective cases the observed
 responses do not change, so the subsequent queries also coincide. Fix the sequence of random
-choices of the strategy. There are finitely many inputs. The intersection of the events of
+choices of the strategy. There are finitely many inputs, so the intersection of the events of
 termination and correctness, one for each input, has probability one. On this event the
 deterministic bound holds on every positive input. The fixed choices attain the bound. For
-distributions that assign mass to outcomes outside the group, by contrast, recognition may terminate
+distributions that assign mass to permutations outside the group, however, recognition may terminate
 earlier, for example at the first sum incompatible with Theorem~\ref{thm:statistiche-fibra}.
 \end{proof}
 
@@ -1666,13 +1665,13 @@ responses, a swap of two untouched symbols leaves all the data unchanged. For re
 positive branch let \(p\) be the number of distinct images read and \(s_i\) the number of distinct
 sums at level \(i\). Set \(k_i=\max(0,b-1-s_i)\). If \(k_i>0\), then, with the other digits fixed, at
 most one of the \(k_i+1\) points corresponding to the omitted symbols can remain unexplored.
-Otherwise the transposition of two such points preserves all the observations and gives an outcome
+Otherwise the transposition of two such points preserves all the observations and gives a permutation
 outside the group. The \(n\) sections of a given axis are disjoint. Therefore
 \[
 p\ge n\max_i k_i\ge m\max_i k_i\ge\sum_i k_i,
 \]
 since \(n\ge2^{m-1}\ge m\). It follows that \(p+\sum_i s_i\ge m(b-1)\). The pure strategies of the
-table attain both minima. Using only one of the two instruments is allowed.
+table attain both minima, because using only one of the two types of observation is allowed.
 \end{proof}
 
     The comparison counts the observations retained. Each sum
@@ -1730,8 +1729,8 @@ observed permutation is not separable.
     In both cases, the midpoint of the two vectors that realize
     the minimum distance is compatible with both outcomes at the respective
 threshold. The same midpoint remains compatible with both outcomes for every larger error
-bound, because the sets of admissible perturbations are increasing. The impossibility therefore
-holds at the threshold and beyond, in both problems.
+bound, because the sets of admissible perturbations increase, with respect to inclusion, as the
+bound grows. The impossibility therefore holds at the threshold and beyond, in both problems.
     \end{proof}
 
 If one must decide separability and, in the affirmative case, return the code, then with exact sums
@@ -1741,7 +1740,7 @@ positive cases, and every joint procedure also solves the decision problem.
 
 Here the threshold is half the minimum uniform distance between profiles that require different
 answers. A separate question is how much two permutations can differ when their sums are
-close. \S\,\ref{sec:stabilita} addresses this second question. For the comparison with
+close. Section~\ref{sec:stabilita} addresses this second question. For the comparison with
 tomographic projections \cite{brunetti,alpers-survey}, see \S\,\ref{sec:letteratura}.
 
     The order of operations matters. For recognition, the observed
@@ -1774,7 +1773,7 @@ observations first avoids the problem.
 
     The weight \(b^{m-1+i}\) determines the tolerance for the reconstruction of digit \(i\) under the
 promise. For recognition, by contrast, the profile of a separable outcome must be separated from
-those of outcomes outside the group even when the other levels are measured exactly.
+those of permutations outside the group even when the other levels are measured exactly.
 
 \begin{theorem}[Recognition with level-dependent bounds]\label{thm:livelli}
 For a fixed admissible subfamily, with real errors \(|e_{i,t}|\le\delta_i\), the decision is
@@ -1802,7 +1801,7 @@ E\le 2\varepsilon\sum_i b^i\left[\frac{b(b-1)}2-a_i(b-1-a_i)\right]
 \le \varepsilon b(N-1).
 \]
 For every \(b,m\ge2\), the uniform constants for complete data and for one omission per level are
-sharp as the pairs and \(\varepsilon\) vary. Sharpness for every prescribed
+sharp when the pairs \((f,\pi)\) and \(\varepsilon\) are allowed to vary. Sharpness for every prescribed
 \(\varepsilon\) is not proved.
 \end{theorem}
 \begin{proof}
@@ -2157,13 +2156,13 @@ count applies it to the local types of \(\mathfrak{S}_3\).
 	For the fiber sums, with the same retained data, the tolerance to
 	observation errors differs between the two problems.
 	Recognition requires \(\delta<1/2\). If separability is
-	already known, reconstruction is guaranteed for \(\delta<b^{m-1}/2\).
+	\mbox{already} known, reconstruction is guaranteed for \(\delta<b^{m-1}/2\).
 	The sharp threshold therefore increases by a factor \(b^{m-1}\)
 	(Theorem~\ref{thm:noise}).
 
 Allowing images and sums to be alternated at unit cost does not lower the better of the two pure
 costs for either task (Proposition~\ref{prop:costi} and Corollary~\ref{cor:miste}). The
-precision required, by contrast, depends on the answer sought. For the decision to be possible,
+precision required, however, depends on the answer sought. For the decision to be possible,
 even an isolated swap must be distinguished from an outcome of the game. If the profiles do not
 coincide, the estimate of Theorem~\ref{thm:stabilita} retains quantitative information on the
 displacements, without guaranteeing that few cards have changed position.
@@ -2175,7 +2174,7 @@ The relation among Gergonne's card trick, positional notation, and sorting by di
 Bolker \cite{bolker}. The theory of perfect shuffles includes the binary case of
 \cite{diaconis-graham-kantor} and the description of the group on \(b^m\) cards by Medvedoff and Morrison
 \cite[Theorem~2, discussion and proof on pp.~5 and 7--9 of the copy consulted]{medvedoff}. The
-latter reorder the blocks and interleave their cards. Inverting the operations and letting
+latter authors divide the deck into equal blocks, reorder them, and interleave their cards. Inverting the operations and letting
 the order of the blocks vary, one recovers the ordinary stages without reversal. Inverting the generators
 preserves the generated group. In this group, the cyclic rotation permutes the factors of
 \(\mathfrak{S}_b^m\). A cycle of \(m\) stages realizes the base group. On 27 cards, the base
@@ -2209,7 +2208,7 @@ fixes the multiset of the entries. In general dimension, the criterion for uniqu
 in \cite[Theorem~4.50]{kemperman} concerns a broader class. The existence of a competing density
 does not ensure that of a competing permutation.
 
-\paragraph*{Independent deductions in the model of the game.}
+\paragraph*{Self-contained deductions in the game model.}
 The balance of the digits gives \(\Sigma_{i,t}=C_i+nb^i\rho_i(t)\). The inversion produces
 candidate lists that must be checked in full. When two symbols of an axis are missing, the
 complete local transposition preserves separability, whereas swapping a single pair
@@ -2240,7 +2239,7 @@ values.
 The present treatment connects the physical procedure, the test on the lists, the choice of
 sufficient sums, the distances between profiles, and the stability estimates. For the characterization
 with competitors outside the group, the thresholds for all admissible selections, and the quantitative
-constructions presented here, no equivalent antecedent has been ascertained in the sources examined.
+constructions presented here, no equivalent precedent has been ascertained in the sources examined.
 This finding does not establish scientific priority. The proofs presented specify what holds in the
 model considered.
 
@@ -2266,8 +2265,8 @@ possibility of inverting the sums on a given Cartesian product.
 \paragraph*{Mixed-radix representations.}
 Let \(N=\prod_i b_i\) with \(b_i\ge1\), \(P_i=\prod_{j<i}b_j\), \(n_i=N/b_i\), and \(x=\sum_iP_i
 d_i(x)\). Suppose that we have a complete Cartesian product with the same encoding for input
-and output, \(0\le d_i(x)<b_i\), and \(\rho_i\in\mathfrak{S}_{b_i}\). For a separable outcome with
-fixed digit places, the other digits are uniform on the fiber \(d_i=t\). Therefore
+and output, \(0\le d_i(x)<b_i\), and \(\rho_i\in\mathfrak{S}_{b_i}\). For a separable outcome in
+which each digit keeps its place, the other digits are uniform on the fiber \(d_i=t\). Therefore
 \[
 \Sigma_{i,t}=n_i\sum_{j\ne i}P_j(b_j-1)/2+n_iP_i\rho_i(t).
 \]
@@ -2279,7 +2278,7 @@ outside the group. With at most one active axis, every permutation is separable 
 requires no data. If there are at least two active axes, then for selections that retain at least
 \(b_i-1\) sums at each level the uniform thresholds for recognition and reconstruction are,
 respectively, \(1/2\) and \(\tfrac12\min_{i:b_i>1}n_iP_i\), with strict inequality. Swapping the images
-of 0 and 1 changes by one unit only two sums on the first active axis. For reconstruction, the proof of
+of 0 and 1 changes only two sums, both on the first active axis, by one unit each. For reconstruction, the proof of
 Theorem~\ref{thm:noise} now uses the minimum step among the active axes. The order of the factors can
 therefore affect the precision required. These deductions concern the given product (cf.\
 \cite{kemperman,bailey}). The physical dynamics remains subject to the limitations of
@@ -2445,7 +2444,7 @@ discrepancies do not exceed \(2\delta_i\) at the respective levels. For the suff
 criterion, the midpoint is enough. With bounds strictly below \(1/2\) at all levels, one rounds and
 applies Proposition~\ref{prop:min}.
 
-Except for the high level on four cards, to prove necessity we construct from the identity an outcome
+Except for the high level on four cards, to prove necessity we construct from the identity a permutation
 with only two nonzero discrepancies, \(+1,-1\), at the prescribed level \(i\). It lies outside the
 group by Theorem~\ref{thm:statistiche-fibra}, because between separable outcomes every nonzero
 discrepancy is a multiple of \(nb^i\ge2\). At least one discrepancy is observed. For \(i=0\) it
@@ -2458,7 +2457,7 @@ be \(T_{B-1}\).
 If \(B\) is odd, use \(T_{2j}\) for \(0\le j<B\). The starting points cover all residues because 2 is
 invertible modulo \(B\). If \(B\) is even and there are at least three blocks, use \(T_{B-1}\), the
 odd local starting points \(1,3,\ldots,B-3\) in block one, and the even ones \(0,2,\ldots,B-2\) in
-block two. Here too the swaps are disjoint and the residues complete.
+block two. Here too the swaps are disjoint and the starting points cover all residues.
 
 With only two blocks, we have \(b=2\) and \(i=m-1\). For \(B\ge4\), use \(T_{B-1}\), the even starting
 points from 0 to \(B-6\) in block zero, and the odd ones from 1 to \(B-3\) in block one. Empty ranges
@@ -2473,7 +2472,7 @@ Four cards remain. The swap of 0 and 2 gives high-level discrepancies of absolut
 low-level discrepancies. Conversely, under the stated bounds, two compatible outcomes of opposite
 classes would have the same low-level sums by integrality and completion. These sums are 2 and 4 and
 force the pairs of images \(\{0,2\}\) and \(\{1,3\}\). Each high-level fiber takes one value from each
-pair. Each high-level sum is odd. An even high-level discrepancy of absolute value less than two is
+pair. Hence each high-level sum is odd. An even high-level discrepancy of absolute value less than two is
 zero. Completing the sums contradicts Proposition~\ref{prop:min}.
 
 \subsection{Attainment of the constants of Theorem~\ref{thm:stabilita}}\label{app:costanti}

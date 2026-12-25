@@ -22,7 +22,7 @@ procedure cannot produce.
 
 Both editions use the same section and theorem numbers and the same 29
 references. The English PDF
-links to the [Italian version used for the translation](https://github.com/maberlanda/27-card-tensor-structure/blob/2e9c7bb2eb21c0fb57a2bfa691b2bfc09b193e9b/paper/Articolo.pdf).
+links to the [Italian version used for the translation](https://github.com/maberlanda/27-card-tensor-structure/blob/25ee19267fb7a6760a64438eaff06c8d2896b4dc/paper/Articolo.pdf).
 
 [Citation details](CITATION.cff) · [Notes on the earlier revision of December 14, 2026, in Italian](revisioni/REVISIONE_AB_2026-12-14.md)
 
