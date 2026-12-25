@@ -1,6 +1,8 @@
 # Revisione scientifica e redazionale del 14 dicembre 2026
 
-[Articolo in PDF](../paper/Articolo.pdf) · [Testo LaTeX](../paper/articolo_corpo.tex) · [Versione precedente](https://github.com/maberlanda/27-card-tensor-structure/commit/33175d4449f7dc61861d421d2203dc1809b01706)
+[Articolo in PDF nella versione descritta](https://github.com/maberlanda/27-card-tensor-structure/blob/53dc55d7691a871eadc31726f5dc8d3eb3edce1c/paper/Articolo.pdf) · [Testo LaTeX nella versione descritta](https://github.com/maberlanda/27-card-tensor-structure/blob/53dc55d7691a871eadc31726f5dc8d3eb3edce1c/paper/articolo_corpo.tex) · [Versione precedente](https://github.com/maberlanda/27-card-tensor-structure/commit/33175d4449f7dc61861d421d2203dc1809b01706)
+
+Questa nota documenta la revisione del 14 dicembre 2026. L’articolo è stato poi ulteriormente rivisto: sottotitolo, contenuti, bibliografia, numero di pagine e impronte della versione corrente sono diversi. Si veda l’[edizione italiana corrente](../paper/Articolo.pdf).
 
 La revisione chiarisce quali osservazioni bastino a ricostruire un esito del gioco e quali consentano di riconoscerlo fra tutte le permutazioni. La versione integrale conserva il titolo, la numerazione dei risultati, la famiglia tensoriale estesa e l’appendice sulle distribuzioni rettangolari. Il sommario è stato aggiornato dopo la revisione del testo.
 

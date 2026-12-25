@@ -17,6 +17,10 @@ keywords:
   - "permutation groups"
   - "card dealing"
   - "digital fibers"
+  - "fiber sums"
+  - "recognition and reconstruction"
+  - "error thresholds"
+  - "quantitative stability"
   - "positional numeration"
   - "mathematical recreation"
 
@@ -25,6 +29,6 @@ preferred-citation:
   authors:
     - family-names: "Berlanda"
       given-names: "Maurizio"
-  title: "Permutazioni digitalmente separabili nei giochi di carte su b^m posizioni: Prodotti di Kronecker e ricostruzione da fibre digitali"
+  title: "Permutazioni digitalmente separabili nei giochi di carte su b^m posizioni: Riconoscimento e ricostruzione da somme su fibre digitali"
   year: 2026
   url: "https://github.com/maberlanda/27-card-tensor-structure/blob/main/paper/Articolo.pdf"

@@ -9,21 +9,22 @@ procedure cannot produce.
 
 | Edition | PDF | LaTeX source | Main text |
 | --- | --- | --- | --- |
-| English translation | [Read in English · 29 pages](paper-en/Paper.pdf) | [Paper.tex](paper-en/Paper.tex) | [body.tex](paper-en/body.tex) |
-| Originale italiano | [Leggi in italiano · 29 pagine](paper/Articolo.pdf) | [Articolo.tex](paper/Articolo.tex) | [articolo_corpo.tex](paper/articolo_corpo.tex) |
+| English translation | [Read in English · 35 pages](paper-en/Paper.pdf) | [Paper.tex](paper-en/Paper.tex) | [body.tex](paper-en/body.tex) |
+| Originale italiano | [Leggi in italiano · 34 pagine](paper/Articolo.pdf) | [Articolo.tex](paper/Articolo.tex) | [articolo_corpo.tex](paper/articolo_corpo.tex) |
 
 **Maurizio Berlanda (2026)**
 
 *Digitally Separable Permutations in Card Games on b<sup>m</sup> Positions*<br>
-*Kronecker Products and Reconstruction from Digital Fibers*
+*Recognition and Reconstruction from Sums over Digital Fibers*
 
 *Permutazioni digitalmente separabili nei giochi di carte su b<sup>m</sup> posizioni*<br>
-*Prodotti di Kronecker e ricostruzione da fibre digitali*
+*Riconoscimento e ricostruzione da somme su fibre digitali*
 
-Both editions use the same section and theorem numbers. The English PDF
-links to the [Italian version used for the translation](https://github.com/maberlanda/27-card-tensor-structure/blob/53dc55d7691a871eadc31726f5dc8d3eb3edce1c/paper/Articolo.pdf).
+Both editions use the same section and theorem numbers and the same 29
+references. The English PDF
+links to the [Italian version used for the translation](https://github.com/maberlanda/27-card-tensor-structure/blob/2e9c7bb2eb21c0fb57a2bfa691b2bfc09b193e9b/paper/Articolo.pdf).
 
-[Citation details](CITATION.cff) · [Revision notes in Italian](revisioni/REVISIONE_AB_2026-12-14.md)
+[Citation details](CITATION.cff) · [Notes on the earlier revision of December 14, 2026, in Italian](revisioni/REVISIONE_AB_2026-12-14.md)
 
 ## Six sums for 27 cards
 
@@ -49,7 +50,7 @@ every card ended up. **Recognition** starts with an arbitrary
 arrangement and asks whether the procedure could have produced it.
 
 The table gives the minimum number of exact observations needed in the
-worst case (§6.1). Each row uses just one kind of observation.
+worst case (Propositions 6.9 and 6.9a). Each row uses just one kind of observation.
 
 | Observations | Reconstruction | Recognition |
 | --- | ---: | ---: |
@@ -70,6 +71,18 @@ Choosing the next observation based on earlier answers cannot lower
 any of these four worst-case minima for deterministic strategies.
 The moves of the game itself are fixed in advance. The table counts
 observations, not the work needed to compute a sum.
+
+**Randomized strategies.** The same lower bounds hold on every outcome of the
+procedure for zero-error randomized strategies, which stop and answer correctly
+with probability one on every admissible input (Corollary 6.9b). On an
+arrangement that the procedure cannot produce, recognition may stop earlier.
+Strategies with a positive error probability are not covered.
+
+**Mixed observations.** Suppose each step may use either a fiber sum or the
+final position of one card, at the same unit cost. With exact data and
+deterministic strategies, the worst-case minima are $b-1$ for reconstruction
+and $m(b-1)$ for recognition (Corollary 6.9c). For 27 cards these are 2 and 6,
+so mixing does not improve on the better single kind of observation.
 
 ## From dealing to permutations
 
@@ -122,16 +135,73 @@ of absolute value at most $\delta$.
 For example, if the deck is known to be a valid outcome, an integer
 error of up to four in each of the six sums still allows exact recovery.
 When testing an arbitrary deck, a change of one in a single retained
-sum can make an impossible arrangement look valid.
+sum can make an impossible arrangement look valid. Reconstruction takes
+the rules for granted and does not check them.
+
+The error bound may also depend on the digit position. Let $\delta_i$ be the
+bound for the sums at the position of weight $b^i$. Reconstruction is
+guaranteed exactly when $\delta_i < b^{m-1+i}/2$ for every $i$. Recognition
+still requires $\delta_i < 1/2$ for every $i$, with one exception: for four
+cards ($b=m=2$), the conditions are $\delta_0 < 1/2$ and $\delta_1 < 1$
+(Theorem 6.11).
+
+## How far apart can two arrangements be?
+
+Theorem 6.12 compares an outcome of the procedure with an arbitrary
+arrangement. Let $E$ be the sum of the squared differences between the final
+positions of each card. Suppose that corresponding fiber sums differ by at
+most $\varepsilon$.
+
+| Sums compared | Bound on $E$ | For 27 cards |
+| --- | --- | --- |
+| All sums | $2\varepsilon\lfloor b^2/4\rfloor (N-1)/(b-1)$ | $52\varepsilon$ |
+| All but one at each digit position | $\varepsilon b(N-1)$ | $78\varepsilon$ |
+
+The constants are sharp as uniform constants, when the arrangements and
+$\varepsilon$ are allowed to vary. The paper does not prove sharpness for every
+prescribed $\varepsilon$. A small discrepancy does not mean that few cards have
+moved: with 27 cards, 26 can change position while no fiber sum changes by
+more than one.
+
+## Different bases at different digit positions
+
+Section 9.3 extends the formulas for the sums to mixed-radix representations,
+where $N=\prod_i b_i$ and the digit positions may have different bases. For
+reconstruction, $b_i-1$ sums are necessary and sufficient at each position.
+The same minimum holds for recognition when at least two bases exceed one.
+In that case the error thresholds also carry over, with a reconstruction
+threshold that can depend on the order of the factors.
+
+This extension is static: it concerns sums on a given product of digit sets.
+It does not claim that a dealing procedure with unequal factors closes after a
+full cycle.
+
+## Relation to earlier work
+
+The group structure, its Kronecker representation and the general uniqueness
+principle have documented precedents. In particular, Medvedoff and Morrison
+describe the group generated by perfect shuffles on $b^m$ cards, and the
+uniqueness in Theorem 6.4 follows from a lemma of Kemperman. Reconstruction from
+exact observations is related to bases of permutation groups.
+
+The paper connects these ideas with the physical procedure. It develops the test
+on the fiber sums, the selections of sums that suffice, the error thresholds
+and the stability estimates. Section 9.2 separates earlier results, equivalent
+formulations, consequences of published results and deductions made within this
+model. For some of the specific results, no equivalent antecedent was
+ascertained in the sources examined. This does not establish scientific priority.
 
 ## Further results
 
 The paper also studies independent local controls, permutation orders
 and fixed points. For 27 cards, the 27 conjugacy classes within the
 digitally separable group give just seven cycle types in the full
-symmetric group (§8). The appendix explains why the
+symmetric group (§8). Appendix A explains why the
 classical 21-card trick can narrow down the position of a selected card
-even though each physical step is reversible.
+even though each physical step is reversible. The paper does not apply the
+fiber-sum results to finding a selected card. Appendix B contains the proofs
+for Theorem 6.11 and the constructions that attain the constants of
+Theorem 6.12.
 
 ## Building the PDFs
 
