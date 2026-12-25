@@ -1641,7 +1641,7 @@ la
     fisse già descritte raggiungono i quattro valori della tabella.
 \end{proof}
 
-La dimostrazione precedente considera strategie deterministiche con dati esatti. Il certificato si
+La dimostrazione precedente considera strategie deterministiche con dati esatti. L'argomento si
 estende alle strategie casuali che terminano e rispondono correttamente quasi sicuramente su ogni
 ingresso ammesso, nelle condizioni del Corollario~\ref{cor:cert}. Il caso con probabilità positiva
 di errore richiede un'analisi distinta.
@@ -1665,7 +1665,7 @@ non cambiano, quindi anche le successive richieste coincidono. Fissiamo la seque
 casuali della strategia. Gli ingressi sono in numero finito. L'intersezione degli eventi di arresto
 e correttezza, uno per ingresso, ha probabilità uno. Su tale evento vale il limite deterministico
 su ogni ingresso positivo. Le scelte fisse raggiungono il limite. Per distribuzioni che assegnano
-massa agli esiti esterni il riconoscimento può invece terminare prima, per esempio alla prima somma
+massa a permutazioni esterne al gruppo il \mbox{riconoscimento} può invece terminare prima, per esempio alla prima somma
 incompatibile con \ref{thm:statistiche-fibra}.
 \end{proof}
 
@@ -1685,7 +1685,7 @@ scambio di due simboli intatti lascia tutti i dati invariati. Per riconoscere, s
 siano \(p\) le immagini distinte lette e \(s_i\) le somme distinte al livello \(i\). Si ponga
 \(k_i=\max(0,b-1-s_i)\). Se \(k_i>0\), fissate le altre cifre, dei \(k_i+1\) punti relativi ai
 simboli omessi al più uno può rimanere inesplorato. Altrimenti la trasposizione dei due punti
-conserva tutte le letture e dà un esito esterno. Le \(n\) sezioni di uno stesso asse sono
+conserva tutte le letture e dà una permutazione esterna al gruppo. Le \(n\) sezioni di uno stesso asse sono
 disgiunte. Pertanto
 \[
 p\ge n\max_i k_i\ge m\max_i k_i\ge\sum_i k_i,
@@ -1792,8 +1792,8 @@ evita il problema.
     è compatibile con entrambi gli esiti.
 
 Il peso \(b^{m-1+i}\) determina la tolleranza alla ricostruzione della cifra \(i\) sotto promessa.
-Per il riconoscimento occorre invece separare il profilo di un esito separabile da quelli esterni
-anche quando gli altri livelli sono misurati esattamente.
+Per il riconoscimento occorre invece separare il profilo di un esito separabile da quelli delle
+permutazioni esterne al gruppo anche quando gli altri livelli sono misurati esattamente.
 
 \begin{theorem}[Riconoscimento con limiti per livello]\label{thm:livelli}
 Fissata una sottofamiglia ammissibile, con errori reali \(|e_{i,t}|\le\delta_i\) la decisione è
@@ -2457,8 +2457,8 @@ superano \(2\delta_i\) sui rispettivi livelli. Per la sufficienza di tale criter
 medio. Con limiti strettamente inferiori a \(1/2\) su tutti i livelli si arrotonda e si applica
 \ref{prop:min}.
 
-Salvo il livello alto su quattro carte, per la necessità costruiamo dall'identità un esito con due
-soli scarti non nulli, \(+1,-1\), al livello prescritto \(i\). È esterno per
+Salvo il livello alto su quattro carte, per la necessità costruiamo dall'identità una permutazione con due
+soli scarti non nulli, \(+1,-1\), al livello prescritto \(i\). È esterna al gruppo per
 \ref{thm:statistiche-fibra} perché fra separabili ogni scarto non nullo è multiplo di \(nb^i\ge2\).
 Almeno uno scarto è osservato. Per \(i=0\) basta scambiare le immagini di 0 e 1. Per \(i>0\) siano
 \(B=b^i\) e \(T_j\) lo scambio delle immagini nelle posizioni \(j,j+1\). Numeriamo da zero i
